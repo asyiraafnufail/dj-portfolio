@@ -8,61 +8,27 @@ import logoDj from '../../aset/logodj.png';
 import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
-  { name: 'Sound', href: '#genres', id: 'genres' },
-  { name: 'Venues', href: '#experience', id: 'experience' },
-  { name: 'Archive', href: '#stage-archive', id: 'stage-archive' },
-  { name: 'Mixtapes', href: '#mixtapes', id: 'mixtapes' },
-  { name: 'Edits', href: '#edited-songs', id: 'edited-songs' },
-  { name: 'Press Kit', href: '#assets-file', id: 'assets-file' },
-  { name: 'Contact', href: '#contact', id: 'contact' },
+  { name: 'Sound', href: '#genres' },
+  { name: 'Venues', href: '#experience' },
+  { name: 'Archive', href: '#stage-archive' },
+  { name: 'Mixtapes', href: '#mixtapes' },
+  { name: 'Edits', href: '#edited-songs' },
+  { name: 'Press Kit', href: '#assets-file' },
+  { name: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar() {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('');
 
   useEffect(() => {
     const handleScroll = () => {
       const isPast = window.scrollY > 16;
       setScrolled((prev) => (prev !== isPast ? isPast : prev));
-      if (window.scrollY < 180) {
-        setActiveSection('');
-      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Lightweight native IntersectionObserver scroll spy
-  useEffect(() => {
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
-
-    const elements = navLinks
-      .map((item) => document.getElementById(item.id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0 && window.scrollY >= 140) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0, 0.25, 0.5],
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
   }, []);
 
   // Restore anchor scroll when returning from /songs or /gallery
@@ -120,27 +86,17 @@ export default function Navbar() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] transition-colors ${
-                    isActive
-                      ? 'bg-[var(--accent-soft)] text-[var(--accent-tone)]'
-                      : 'text-[var(--muted)] hover:text-[var(--foreground)]'
-                  }`}
-                >
-                  {isActive && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-tone)]" />
-                  )}
-                  <span>{link.name}</span>
-                </a>
-              );
-            })}
+          <nav className="hidden items-center gap-6 lg:flex">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+              >
+                {link.name}
+              </a>
+            ))}
           </nav>
 
           <div className="hidden items-center gap-2.5 lg:flex">
@@ -172,26 +128,16 @@ export default function Navbar() {
       {isOpen && (
         <div className="pointer-events-auto mx-auto mt-2 max-w-6xl rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)] p-4 shadow-xl lg:hidden">
           <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-tone)]'
-                      : 'border-transparent text-[var(--foreground)] hover:border-[var(--hairline)] hover:bg-[var(--surface-muted)]'
-                  }`}
-                >
-                  <span>{link.name}</span>
-                  {isActive && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-tone)]" />
-                  )}
-                </a>
-              );
-            })}
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className="flex items-center rounded-xl border border-transparent px-3 py-2.5 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--hairline)] hover:bg-[var(--surface-muted)]"
+              >
+                <span>{link.name}</span>
+              </a>
+            ))}
           </div>
           <div className="mt-3 border-t border-[var(--hairline)] pt-3">
             <a
