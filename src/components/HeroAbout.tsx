@@ -102,9 +102,8 @@ export default function HeroAbout() {
                           setHeroImage(null);
                           setImageLoaded(true);
                         }}
-                        className={`object-cover object-center transition-opacity duration-500 ${
-                          imageLoaded ? 'opacity-100' : 'opacity-0'
-                        }`}
+                        className={`object-cover object-center transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'
+                          }`}
                       />
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/25 to-transparent z-[5]" />
                     </>
@@ -135,7 +134,7 @@ export default function HeroAbout() {
           {/* Editorial Bio & CTA */}
           <div className="flex flex-col md:col-span-7 text-center md:text-left">
             <div className="inline-flex items-center justify-center md:justify-start gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-tone)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-tone)]" />
+
               <span>Electronic Press Kit // Artist Profile</span>
             </div>
 
