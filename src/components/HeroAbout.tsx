@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { Mail, Play, User } from 'lucide-react';
+import { ArrowUpRight, Play, User } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
 import { sanitizeImageUrl } from '@/src/lib/url.mjs';
 
@@ -13,7 +12,6 @@ export default function HeroAbout() {
   const [imageLoaded, setImageLoaded] = useState(false);
 
   useEffect(() => {
-    // 1. Baca cache client-side secara asinkron agar tidak memicu cascading render
     queueMicrotask(() => {
       try {
         const cached = sanitizeImageUrl(localStorage.getItem('cankz_hero_image'));
@@ -26,7 +24,6 @@ export default function HeroAbout() {
       }
     });
 
-    // 2. Fetch data terbaru dari Supabase
     const fetchHero = async () => {
       try {
         const supabase = createClient();
@@ -69,114 +66,139 @@ export default function HeroAbout() {
   return (
     <section
       id="hero-about"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-stone-50 pb-16 pt-24 sm:pt-28 lg:py-32 scroll-mt-0 dark:bg-slate-950"
+      className="relative border-b border-[var(--hairline)] pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 scroll-mt-0"
     >
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="order-1 flex justify-center"
-          >
-            <div className="relative aspect-[4/5] w-full max-w-xs sm:max-w-md overflow-hidden rounded-3xl border border-stone-200 bg-white p-1 shadow-xl transition-transform duration-500 hover:scale-[1.01] dark:border-white/10 dark:bg-slate-900 dark:shadow-2xl">
-              <div className="relative h-full w-full overflow-hidden rounded-[22px] bg-stone-100 dark:bg-slate-900">
-                {/* Skeleton Loader: aktif selama fetch data DB ATAU foto belum selesai diunduh browser */}
-                {(!imageLoaded) && (
-                  <div className="absolute inset-0 z-10 bg-stone-100/95 animate-pulse flex flex-col items-center justify-center gap-3 dark:bg-slate-950/90">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-stone-300/40 bg-stone-200/50 text-amber-600/40 dark:border-white/5 dark:bg-white/5 dark:text-amber-200/30">
-                      <User className="h-7 w-7" />
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10 lg:gap-14">
+          {/* Portrait Frame */}
+          <div className="md:col-span-5">
+            <div className="mx-auto w-full max-w-[290px] sm:max-w-[340px] md:max-w-none">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)] p-1.5">
+                <div className="relative h-full w-full overflow-hidden rounded-[14px] bg-[var(--surface-muted)]">
+                  {!imageLoaded && (
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-[var(--surface-muted)] animate-pulse">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--surface)] text-[var(--accent-tone)]">
+                        <User className="h-6 w-6 opacity-60" />
+                      </div>
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+                        Loading Portrait
+                      </span>
                     </div>
-                    <span className="text-xs font-medium text-stone-500 dark:text-slate-500">Loading Profile...</span>
-                  </div>
-                )}
+                  )}
 
-                {heroImage ? (
-                  <>
-                    <Image
-                      key={heroImage}
-                      src={heroImage}
-                      alt="DJ CANKZ (Rafa) - DJ & Music Producer Yogyakarta"
-                      fill
-                      priority
-                      loading="eager"
-                      unoptimized
-                      sizes="(max-width: 640px) 320px, (max-width: 1024px) 420px, 500px"
-                      onLoad={() => setImageLoaded(true)}
-                      onError={() => {
-                        setHeroImage(null);
-                        setImageLoaded(true);
-                      }}
-                      className={`object-cover object-center transition-all duration-700 hover:scale-105 ${
-                        imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-                      }`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent z-[5]" />
-                  </>
-                ) : !loading ? (
-                  <div className="relative h-full w-full bg-stone-100 flex flex-col items-center justify-center gap-3 p-6 text-center dark:bg-slate-950">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-stone-200 bg-white text-stone-400 dark:border-white/10 dark:bg-slate-900 dark:text-slate-600">
-                      <User className="h-7 w-7" />
+                  {heroImage ? (
+                    <>
+                      <Image
+                        key={heroImage}
+                        src={heroImage}
+                        alt="DJ CANKZ (Rafa) - DJ & Music Producer Yogyakarta"
+                        fill
+                        priority
+                        loading="eager"
+                        unoptimized
+                        sizes="(max-width: 640px) 300px, (max-width: 1024px) 360px, 460px"
+                        onLoad={() => setImageLoaded(true)}
+                        onError={() => {
+                          setHeroImage(null);
+                          setImageLoaded(true);
+                        }}
+                        className={`object-cover object-center transition-opacity duration-500 ${
+                          imageLoaded ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/25 to-transparent z-[5]" />
+                    </>
+                  ) : !loading ? (
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 p-6 text-center">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--surface)] text-[var(--muted)]">
+                        <User className="h-6 w-6" />
+                      </div>
+                      <p className="text-xs text-[var(--muted)]">
+                        Profile photo not configured yet in admin panel.
+                      </p>
                     </div>
-                    <p className="text-xs text-stone-500 dark:text-slate-400">
-                      Profile photo not configured yet in admin panel.
-                    </p>
-                  </div>
-                ) : null}
+                  ) : null}
 
-                <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/15 bg-black/60 backdrop-blur-md p-3.5 sm:p-4 text-center sm:text-left z-10 shadow-md">
-                  <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-amber-300">Based in</p>
-                  <p className="text-xs sm:text-sm font-bold text-white">Sleman, Yogyakarta</p>
+                  <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between rounded-lg border border-white/15 bg-[#0A0A0A]/80 px-3 py-2 text-white">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6C39E]">
+                      Based in
+                    </span>
+                    <span className="font-mono text-[11px] font-medium tracking-wide text-[#F5F5F4]">
+                      Sleman, Yogyakarta
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
-            className="order-2 flex flex-col space-y-5 sm:space-y-6 text-center lg:text-left"
-          >
-            <div className="flex justify-center lg:justify-start">
-              <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-700 dark:border-amber-400/25 dark:bg-slate-900/80 dark:text-amber-200">
-                DJ Portofolio
-              </span>
+          {/* Editorial Bio & CTA */}
+          <div className="flex flex-col md:col-span-7 text-center md:text-left">
+            <div className="inline-flex items-center justify-center md:justify-start gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-tone)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-tone)]" />
+              <span>Electronic Press Kit // Artist Profile</span>
             </div>
 
-            <div>
-              <h1 className="text-4xl font-extrabold leading-none tracking-[0.1em] text-stone-900 sm:text-6xl lg:text-7xl dark:text-white">
-                CANKZ
-              </h1>
-              <h2 className="mt-2.5 sm:mt-3 text-base font-medium text-stone-600 sm:text-xl dark:text-slate-300">
-                Sleman, Yogyakarta
-              </h2>
-            </div>
+            <h1 className="mt-3 font-display text-5xl font-bold leading-[0.95] tracking-[-0.03em] text-[var(--foreground)] sm:text-6xl lg:text-7xl xl:text-[5rem]">
+              CANKZ
+            </h1>
 
-            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-stone-600 sm:text-lg lg:mx-0 dark:text-slate-300">
-              CANKZ crafts focused electronic sets with clean transitions, warm groove, and steady stage energy.
-              Blending house, melodic techno, and selected club tracks — ready for clubs, private events/parties,
-              coffee shop gigs, rooftop sessions, corporate events &amp; weddings. Each performance built for a polished
-              experience without losing crowd connection.
+            <p className="mt-2 font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-[var(--muted)]">
+              DJ &amp; Music Producer — Sleman, Yogyakarta
             </p>
 
-            <div className="flex flex-col items-stretch justify-center gap-3 pt-2 sm:flex-row sm:items-center sm:justify-center sm:gap-4 lg:justify-start">
-              <a
-                href="#mixtapes"
-                className="flex w-full items-center justify-center gap-3 rounded-2xl bg-amber-400 px-6 py-3.5 sm:px-8 sm:py-4 text-sm font-bold uppercase tracking-widest text-slate-950 shadow-md transition hover:bg-amber-300 sm:w-auto"
-              >
-                <Play className="h-4 w-4 sm:h-5 sm:w-5" />
-                Listen Mixtapes
-              </a>
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base md:mx-0">
+              Crafting focused open-format and electronic sets with clean transitions, warm groove, and
+              steady dance-floor energy. Ready for club nights, private parties, coffee shop sessions,
+              rooftop takeovers, corporate events, and weddings.
+            </p>
+
+            {/* Editorial Spec Strip */}
+            <div className="mt-6 grid grid-cols-3 divide-x divide-[var(--hairline)] rounded-xl border border-[var(--hairline)] bg-[var(--surface)] text-left">
+              <div className="p-2.5 sm:p-3.5">
+                <span className="block font-mono text-[10px] uppercase tracking-widest text-[var(--muted)]">
+                  Base
+                </span>
+                <span className="mt-0.5 block text-xs sm:text-sm font-semibold text-[var(--foreground)] truncate">
+                  Sleman, YK
+                </span>
+              </div>
+              <div className="p-2.5 sm:p-3.5">
+                <span className="block font-mono text-[10px] uppercase tracking-widest text-[var(--muted)]">
+                  Format
+                </span>
+                <span className="mt-0.5 block text-xs sm:text-sm font-semibold text-[var(--foreground)] truncate">
+                  Club &amp; Private
+                </span>
+              </div>
+              <div className="p-2.5 sm:p-3.5">
+                <span className="block font-mono text-[10px] uppercase tracking-widest text-[var(--muted)]">
+                  Bookings
+                </span>
+                <span className="mt-0.5 block text-xs sm:text-sm font-semibold text-[var(--accent-tone)] truncate">
+                  Open 2026
+                </span>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="mt-6 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:justify-center md:justify-start sm:gap-3">
               <a
                 href="#contact"
-                className="flex w-full items-center justify-center gap-3 rounded-2xl border border-stone-300 bg-white px-6 py-3.5 sm:px-8 sm:py-4 text-sm font-bold uppercase tracking-widest text-stone-800 shadow-sm transition hover:border-amber-500 hover:bg-stone-50 sm:w-auto dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-amber-400/40 dark:hover:bg-slate-800"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--cta-bg)] px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[var(--cta-fg)] transition-colors hover:bg-[var(--cta-hover)]"
               >
-                <Mail className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600 dark:text-amber-300" />
-                Contact
+                Book Event
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#mixtapes"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface)] px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[var(--foreground)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent-tone)]"
+              >
+                <Play className="h-4 w-4 text-[var(--accent-tone)]" />
+                Listen Mixtapes
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -36,24 +36,24 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-stone-50 px-4 py-12 text-stone-900 transition-colors duration-200 dark:bg-slate-950 dark:text-white">
+    <div className="relative flex min-h-screen items-center justify-center bg-[var(--background)] px-4 py-12 text-[var(--foreground)] transition-colors duration-200">
       <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
         <ThemeToggle />
       </div>
 
-      <div className="glass-panel w-full max-w-sm rounded-2xl border border-stone-200/90 bg-white/90 p-6 sm:p-8 shadow-sm dark:border-amber-400/25 dark:bg-slate-900/60 dark:shadow-2xl">
+      <div className="w-full max-w-sm rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-stone-200 bg-stone-100 text-amber-600 dark:border-white/10 dark:bg-slate-950/80 dark:text-amber-200">
-            <Lock className="h-6 w-6 text-amber-600 dark:text-amber-300" />
+          <div className="mx-auto mb-3.5 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-tone)]">
+            <Lock className="h-5 w-5" />
           </div>
-          <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-widest text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
-            CANKZ Admin
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-tone)]">
+            CANKZ Studio Desk
           </span>
-          <h1 className="mt-2 text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl dark:text-white">
+          <h1 className="mt-1.5 font-display text-xl font-bold tracking-tight text-[var(--foreground)] sm:text-2xl">
             Control Panel Login
           </h1>
-          <p className="mt-1 text-xs text-stone-500 dark:text-slate-400">
-            Sign in to update tracks, venues, and media links.
+          <p className="mt-1 text-xs text-[var(--muted)]">
+            Sign in to manage tracks, venues, archive photos, and press kit links.
           </p>
         </div>
 
@@ -65,35 +65,35 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-stone-700 dark:text-slate-300">
+            <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-slate-400" />
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
-                className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pl-9 pr-3 text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-amber-500 focus:ring-1 focus:ring-amber-500/40 dark:border-white/10 dark:bg-slate-950/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-amber-400/60 dark:focus:ring-amber-400/40"
+                className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--background)] py-2.5 pl-10 pr-3.5 text-sm text-[var(--foreground)] placeholder-[var(--muted)]/60 outline-none transition-colors focus:border-[var(--accent-border)]"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-stone-700 dark:text-slate-300">
+            <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
               Password
             </label>
             <div className="relative">
-              <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-slate-400" />
+              <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pl-9 pr-3 text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-amber-500 focus:ring-1 focus:ring-amber-500/40 dark:border-white/10 dark:bg-slate-950/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-amber-400/60 dark:focus:ring-amber-400/40"
+                className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--background)] py-2.5 pl-10 pr-3.5 text-sm text-[var(--foreground)] placeholder-[var(--muted)]/60 outline-none transition-colors focus:border-[var(--accent-border)]"
               />
             </div>
           </div>
@@ -101,16 +101,16 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center rounded-xl bg-amber-400 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-950 shadow-md transition hover:bg-amber-300 hover:shadow-amber-400/20 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center rounded-xl bg-[var(--cta-bg)] py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[var(--cta-fg)] transition-colors hover:bg-[var(--cta-hover)] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
           >
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
 
-        <div className="mt-6 border-t border-stone-200 pt-4 text-center dark:border-white/5">
+        <div className="mt-6 border-t border-[var(--hairline)] pt-4 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs text-stone-500 transition hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-200"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent-tone)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Portfolio

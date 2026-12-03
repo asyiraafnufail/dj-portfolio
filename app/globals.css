@@ -2,16 +2,44 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-space-grotesk), var(--font-geist-sans), sans-serif;
+}
+
 @layer base {
   :root {
-    --background: #faf9f6;
-    --foreground: #1c1917;
+    --background: #faf9f5;
+    --foreground: #171614;
+    --surface: #ffffff;
+    --surface-muted: #f2efe9;
+    --hairline: #e7e4dc;
+    --hairline-strong: #d5d0c5;
+    --muted: #6e6a63;
+    --accent-tone: #856836;
+    --accent-soft: rgba(133, 104, 54, 0.09);
+    --accent-border: rgba(133, 104, 54, 0.28);
+    --cta-bg: #171614;
+    --cta-fg: #faf9f5;
+    --cta-hover: #2c2a26;
   }
 
   :root.dark,
   .dark {
-    --background: #020617;
-    --foreground: #f8fafc;
+    --background: #0a0a0a;
+    --foreground: #f5f5f4;
+    --surface: #141413;
+    --surface-muted: #1c1c1a;
+    --hairline: rgba(255, 255, 255, 0.09);
+    --hairline-strong: rgba(255, 255, 255, 0.16);
+    --muted: #a8a29e;
+    --accent-tone: #d6c39e;
+    --accent-soft: rgba(214, 195, 158, 0.12);
+    --accent-border: rgba(214, 195, 158, 0.32);
+    --cta-bg: #d6c39e;
+    --cta-fg: #0a0a0a;
+    --cta-hover: #e3d3b3;
   }
 
   html {
@@ -21,39 +49,22 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
+    font-family: var(--font-sans);
     overflow-x: hidden;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 }
 
 @layer components {
-  .glass-panel {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(229, 231, 235, 0.9);
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  /* Lightweight Solid Editorial Surfaces (Zero GPU blur overhead) */
+  .editorial-card {
+    background-color: var(--surface);
+    border: 1px solid var(--hairline);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
   }
 
-  .dark .glass-panel {
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: none;
-  }
-
-  .glass-panel-hover {
-    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .glass-panel-hover:hover {
-    border-color: rgba(217, 119, 6, 0.45);
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
-    transform: translateY(-2px);
-  }
-
-  .dark .glass-panel-hover:hover {
-    border-color: rgba(251, 191, 36, 0.36);
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+  .editorial-card:hover {
+    border-color: var(--accent-border);
   }
 }
 

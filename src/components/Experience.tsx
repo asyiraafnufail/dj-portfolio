@@ -1,14 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CircleDot, Coffee, Dumbbell, Flame, MapPin, Martini, Wine } from 'lucide-react';
+import { CircleDot, Coffee, Dumbbell, MapPin, Martini, Wine } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
 
 interface Venue {
   id: string;
   name: string;
   city: string;
-  tone: string;
   icon: typeof Coffee;
 }
 
@@ -21,76 +20,16 @@ const iconMap: Record<string, typeof Coffee> = {
 };
 
 const defaultVenues: Venue[] = [
-  {
-    id: '1',
-    name: 'Peggasus',
-    city: 'Yogyakarta',
-    tone: 'border-amber-400/25',
-    icon: Wine,
-  },
-  {
-    id: '2',
-    name: '23 White House',
-    city: 'Yogyakarta',
-    tone: 'border-stone-400/25',
-    icon: Martini,
-  },
-  {
-    id: '3',
-    name: 'Five Seven',
-    city: 'Yogyakarta',
-    tone: 'border-slate-400/25',
-    icon: Coffee,
-  },
-  {
-    id: '4',
-    name: 'The Gardens',
-    city: 'Yogyakarta',
-    tone: 'border-amber-400/25',
-    icon: CircleDot,
-  },
-  {
-    id: '5',
-    name: 'Maison Favor',
-    city: 'Yogyakarta',
-    tone: 'border-stone-400/25',
-    icon: Coffee,
-  },
-  {
-    id: '6',
-    name: 'Tons Good',
-    city: 'Yogyakarta',
-    tone: 'border-slate-400/25',
-    icon: Coffee,
-  },
-  {
-    id: '7',
-    name: 'Gaskara',
-    city: 'Yogyakarta',
-    tone: 'border-slate-400/25',
-    icon: Coffee,
-  },
-  {
-    id: '8',
-    name: '31 Bloc',
-    city: 'Yogyakarta',
-    tone: 'border-slate-400/25',
-    icon: Coffee,
-  },
-  {
-    id: '9',
-    name: 'Cobar',
-    city: 'Yogyakarta',
-    tone: 'border-slate-400/25',
-    icon: Coffee,
-  },
-  {
-    id: '10',
-    name: 'Flexzone GYM',
-    city: 'Klaten',
-    tone: 'border-slate-400/25',
-    icon: Dumbbell,
-  },
+  { id: '1', name: 'Peggasus', city: 'Yogyakarta', icon: Wine },
+  { id: '2', name: '23 White House', city: 'Yogyakarta', icon: Martini },
+  { id: '3', name: 'Five Seven', city: 'Yogyakarta', icon: Coffee },
+  { id: '4', name: 'The Gardens', city: 'Yogyakarta', icon: CircleDot },
+  { id: '5', name: 'Maison Favor', city: 'Yogyakarta', icon: Coffee },
+  { id: '6', name: 'Tons Good', city: 'Yogyakarta', icon: Coffee },
+  { id: '7', name: 'Gaskara', city: 'Yogyakarta', icon: Coffee },
+  { id: '8', name: '31 Bloc', city: 'Yogyakarta', icon: Coffee },
+  { id: '9', name: 'Cobar', city: 'Yogyakarta', icon: Coffee },
+  { id: '10', name: 'Flexzone GYM', city: 'Klaten', icon: Dumbbell },
 ];
 
 export default function Experience() {
@@ -112,7 +51,6 @@ export default function Experience() {
               id: d.id,
               name: d.name,
               city: d.city,
-              tone: d.tone || 'border-slate-400/25',
               icon: iconMap[d.icon] || Coffee,
             }))
           );
@@ -130,59 +68,66 @@ export default function Experience() {
   }, []);
 
   return (
-    <section id="experience" className="relative overflow-hidden bg-stone-50 pt-10 sm:pt-14 pb-16 sm:pb-24 scroll-mt-14 sm:scroll-mt-16 dark:bg-slate-950">
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-6 sm:mb-8 max-w-3xl text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-700 dark:border-amber-400/25 dark:bg-slate-900/80 dark:text-amber-200">
-            <Flame className="h-3.5 w-3.5" /> Gigs &amp; Experiences
+    <section
+      id="experience"
+      className="border-b border-[var(--hairline)] py-14 sm:py-20 scroll-mt-16"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Editorial Section Header */}
+        <div className="flex flex-col gap-2 border-b border-[var(--hairline)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--accent-tone)]">
+              Selected Venues
+            </span>
+            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
+              Gig Roster &amp; Residencies
+            </h2>
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-4xl lg:text-5xl dark:text-white">
-            Which venues have I played at?
-          </h2>
-          <p className="mt-3 sm:mt-4 text-sm text-stone-600 sm:text-lg dark:text-slate-400">
-            Coffee shop residencies, club nights, private events, weddings, corporate events &amp; rooftop parties across Sleman &amp; Yogyakarta — steady vibe, clean curation.
+          <p className="max-w-md text-xs sm:text-sm text-[var(--muted)] sm:text-right">
+            Clubs, lounges, coffee shop sessions, and private stages across Yogyakarta &amp; Central Java.
           </p>
         </div>
 
-        <div className="mx-auto max-w-4xl grid grid-cols-2 gap-3 sm:gap-5">
+        {/* 2-Column Editorial Venue Directory */}
+        <div className="mt-6 sm:mt-8 overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface)]">
           {loading ? (
-            Array.from({ length: 6 }).map((_, idx) => (
-              <div
-                key={`venue-skel-${idx}`}
-                className="glass-panel rounded-2xl border border-stone-200 bg-white/70 p-3 sm:p-4 animate-pulse flex flex-col justify-center dark:border-white/5 dark:bg-slate-900/40"
-              >
-                <div className="mb-2 sm:mb-2.5 flex items-center justify-between">
-                  <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-stone-200 dark:bg-white/5" />
-                  <div className="h-3 w-14 rounded bg-stone-200 dark:bg-white/5" />
-                </div>
-                <div className="h-4 sm:h-5 w-24 sm:w-32 rounded bg-stone-200 dark:bg-white/5" />
-              </div>
-            ))
-          ) : (
-            venueList.map((venue) => {
-              const Icon = venue.icon;
-              return (
+            <div className="grid grid-cols-1 divide-y divide-[var(--hairline)] md:grid-cols-2 md:divide-y-0">
+              {Array.from({ length: 6 }).map((_, idx) => (
                 <div
-                  key={venue.id}
-                  className="glass-panel group flex flex-col justify-center rounded-2xl border border-stone-200/90 bg-white/90 p-3 sm:p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-500 hover:shadow-md dark:border-white/5 dark:bg-slate-900/40 dark:shadow-none dark:hover:border-amber-400/35 dark:hover:shadow-xl"
+                  key={`venue-skel-${idx}`}
+                  className="flex items-center justify-between border-b border-[var(--hairline)] px-4 py-4 sm:px-6 animate-pulse"
                 >
-                  <div>
-                    <div className="mb-2 sm:mb-2.5 flex items-center justify-between">
-                      <div className="w-fit rounded-xl border border-stone-200 bg-stone-100 p-1.5 sm:p-2 text-amber-600 transition group-hover:text-amber-700 dark:border-white/10 dark:bg-slate-950/80 dark:text-amber-200 dark:group-hover:text-amber-100">
-                        <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                      </div>
-                      <span className="flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-stone-500 dark:text-slate-400">
-                        <MapPin className="h-3 w-3 text-amber-600 dark:text-amber-300/80" />
-                        {venue.city}
-                      </span>
-                    </div>
-                    <h3 className="text-sm sm:text-base font-bold text-stone-900 transition group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-100">
-                      {venue.name}
-                    </h3>
-                  </div>
+                  <div className="h-4 w-36 rounded bg-[var(--surface-muted)]" />
+                  <div className="h-3.5 w-20 rounded bg-[var(--surface-muted)]" />
                 </div>
-              );
-            })
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2">
+              {venueList.map((venue) => {
+                const Icon = venue.icon;
+                return (
+                  <div
+                    key={venue.id}
+                    className="group flex items-center justify-between gap-3 border-b border-[var(--hairline)] px-4 py-3.5 sm:px-6 sm:py-4 transition-colors duration-150 last:border-b-0 md:odd:border-r md:odd:border-[var(--hairline)] md:[&:nth-last-child(2):nth-child(odd)]:border-b-0 hover:bg-[var(--surface-muted)]"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--hairline)] bg-[var(--background)] text-[var(--accent-tone)] transition-colors group-hover:border-[var(--accent-border)]">
+                        <Icon className="h-3.5 w-3.5" />
+                      </div>
+                      <h3 className="font-display text-sm sm:text-base font-semibold text-[var(--foreground)] truncate">
+                        {venue.name}
+                      </h3>
+                    </div>
+
+                    <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[var(--muted)]">
+                      <MapPin className="h-3 w-3 text-[var(--accent-tone)]" />
+                      {venue.city}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           )}
         </div>
       </div>

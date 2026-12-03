@@ -5,20 +5,24 @@ import { ExternalLink, FileText, FolderArchive, Image as ImageIcon, Sparkles } f
 import { createClient } from '@/src/lib/supabase/client';
 import { sanitizeExternalUrl } from '@/src/lib/url.mjs';
 
-const assetItems = [
+const assetSpecs = [
   {
-    title: 'High-Res Photos',
-    desc: 'Official portrait & stage photos for event flyers and promotional posters.',
-    icon: ImageIcon,
-    format: 'JPG / PNG',
-    border: 'border-amber-400/25',
+    title: 'Electronic Press Kit (EPK)',
+    desc: 'Full artist biography, sound profile, gig history, and technical / hospitality rider.',
+    icon: FileText,
+    format: 'PDF',
   },
   {
-    title: 'Official Logos',
-    desc: 'Transparent DJ CANKZ logos ready for club visual backgrounds & print designs.',
+    title: 'High-Res Press Photos',
+    desc: 'Official studio portraits and stage shots ready for event flyers and club lineups.',
+    icon: ImageIcon,
+    format: 'JPG / PNG',
+  },
+  {
+    title: 'Official Artist Logos',
+    desc: 'Transparent CANKZ wordmarks & visual assets for LED walls and promotional posters.',
     icon: Sparkles,
     format: 'PNG / MP4',
-    border: 'border-stone-400/25',
   },
 ];
 
@@ -45,92 +49,85 @@ export default function AssetsFile() {
   return (
     <section
       id="assets-file"
-      className="relative overflow-hidden bg-stone-50 pt-10 sm:pt-14 pb-16 sm:pb-24 scroll-mt-14 sm:scroll-mt-16 dark:bg-slate-950"
+      className="border-b border-[var(--hairline)] py-14 sm:py-20 scroll-mt-16"
     >
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-6 sm:mb-8 max-w-3xl text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-700 dark:border-amber-400/25 dark:bg-slate-900/80 dark:text-amber-200">
-            <FolderArchive className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" /> Press Kit &amp; Media
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Editorial Header */}
+        <div className="flex flex-col gap-2 border-b border-[var(--hairline)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--accent-tone)]">
+              Press Kit &amp; Media
+            </span>
+            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
+              Promoter Assets File
+            </h2>
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-4xl lg:text-5xl dark:text-white">
-            Assets File
-          </h2>
-          <p className="mt-3 sm:mt-4 text-sm text-stone-600 sm:text-lg dark:text-slate-400">
-            High-resolution artist photos and official logos for event flyers, club lineups, and promotional artwork.
+          <p className="max-w-md text-xs sm:text-sm text-[var(--muted)] sm:text-right">
+            Official media package for event organizers, art directors, and club promoters.
           </p>
         </div>
 
-        <div className="mx-auto max-w-4xl space-y-3 sm:space-y-5">
-          {/* Electronic Press Kit (EPK) Horizontal Card */}
-          <div className="glass-panel group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-6 rounded-2xl border border-stone-200/90 bg-white/90 p-4 sm:p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-500 hover:shadow-md dark:border-amber-400/25 dark:bg-slate-900/40 dark:shadow-none dark:hover:border-amber-400/35 dark:hover:shadow-xl">
-            <div className="flex items-start sm:items-center gap-3.5 sm:gap-4">
-              <div className="w-fit shrink-0 rounded-xl border border-stone-200 bg-stone-100 p-2.5 sm:p-3 text-amber-600 transition group-hover:text-amber-700 dark:border-white/10 dark:bg-slate-950/80 dark:text-amber-200 dark:group-hover:text-amber-100">
-                <FileText className="h-5 w-5 sm:h-6 sm:w-6" />
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-bold text-stone-900 transition group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-100">
-                    Electronic Press Kit (EPK)
-                  </h3>
-                  <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
-                    PDF Document
-                  </span>
-                </div>
-                <p className="mt-1 text-xs sm:text-sm text-stone-600 leading-relaxed dark:text-slate-400">
-                  Full artist biography, sound profile, venue experiences, and technical / hospitality rider.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:gap-5">
-            {assetItems.map((item) => {
+        {/* Asymmetric 2-Column Spec Sheet + Drive Vault */}
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-4 md:grid-cols-12">
+          {/* Spec Sheet List */}
+          <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] divide-y divide-[var(--hairline)] md:col-span-7">
+            {assetSpecs.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="glass-panel group flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white/90 p-4 sm:p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-500 hover:shadow-md dark:border-white/10 dark:bg-slate-900/40 dark:shadow-none dark:hover:border-amber-400/35 dark:hover:shadow-xl"
+                  className="flex items-start justify-between gap-4 p-4 sm:p-5"
                 >
-                  <div>
-                    <div className="mb-3 sm:mb-4 flex items-center justify-between">
-                      <div className="w-fit rounded-xl border border-stone-200 bg-stone-100 p-2 sm:p-2.5 text-amber-600 transition group-hover:text-amber-700 dark:border-white/10 dark:bg-slate-950/80 dark:text-amber-200 dark:group-hover:text-amber-100">
-                        <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
-                      </div>
-                      <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
-                        {item.format}
-                      </span>
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--background)] text-[var(--accent-tone)]">
+                      <Icon className="h-4 w-4" />
                     </div>
-                    <h3 className="text-sm sm:text-lg font-bold text-stone-900 transition group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-100">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-stone-600 leading-relaxed dark:text-slate-400">
-                      {item.desc}
-                    </p>
+                    <div className="min-w-0">
+                      <h3 className="font-display text-sm sm:text-base font-semibold text-[var(--foreground)]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
+                  <span className="shrink-0 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] sm:text-xs font-medium text-[var(--accent-tone)]">
+                    {item.format}
+                  </span>
                 </div>
               );
             })}
           </div>
 
-          <div className="glass-panel flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-stone-200/90 bg-white/90 p-5 sm:p-6 text-center sm:text-left shadow-sm dark:border-amber-400/25 dark:bg-slate-900/60 dark:shadow-none">
+          {/* Official Cloud Vault Card */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--accent-border)] bg-[var(--surface)] p-5 sm:p-7 md:col-span-5">
             <div>
-              <h4 className="text-base sm:text-lg font-bold text-stone-900 dark:text-white">
-                Download Promotional Assets
-              </h4>
-              <p className="mt-1 text-xs sm:text-sm text-stone-600 dark:text-slate-400">
-                Access official Google Drive folder.
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-tone)]">
+                <FolderArchive className="h-5 w-5" />
+              </div>
+              <span className="mt-4 block font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-tone)]">
+                Cloud Media Folder
+              </span>
+              <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+                Download Promotional Package
+              </h3>
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+                Direct access to the verified Google Drive folder containing press photos, transparent logos, and technical rider documents.
               </p>
             </div>
-            <a
-              href={driveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-950 shadow-md transition hover:bg-amber-300 hover:shadow-amber-400/20"
-            >
-              <FolderArchive className="h-4 w-4" />
-              Open Google Drive
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+
+            <div className="mt-6 pt-4 border-t border-[var(--hairline)]">
+              <a
+                href={driveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--cta-bg)] px-5 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[var(--cta-fg)] transition-colors hover:bg-[var(--cta-hover)]"
+              >
+                <FolderArchive className="h-4 w-4" />
+                Open Google Drive
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

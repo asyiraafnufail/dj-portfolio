@@ -11,25 +11,25 @@ export const metadata: Metadata = {
 
 export default function SongsPage() {
   return (
-    <main className="min-h-screen bg-stone-50 text-stone-900 transition-colors duration-200 dark:bg-slate-950 dark:text-white">
-      {/* Subpage Breadcrumb Navigation */}
+    <main className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)] transition-colors duration-200">
+      {/* Subpage Editorial Navigation */}
       <nav aria-label="Breadcrumb" className="pt-6 sm:pt-8">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <Link
                 href="/#edited-songs"
-                className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-stone-700 shadow-sm transition hover:border-amber-500 hover:text-amber-600 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-300 dark:shadow-none dark:hover:border-amber-400/30 dark:hover:text-amber-200"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--foreground)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent-tone)]"
               >
-                <ArrowLeft className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" />
+                <ArrowLeft className="h-3.5 w-3.5 text-[var(--accent-tone)]" />
                 Back to Home
               </Link>
-              <div className="hidden sm:flex items-center gap-2 text-xs text-stone-400 dark:text-slate-500">
-                <Link href="/" className="hover:text-stone-700 dark:hover:text-slate-300 transition">
-                  Home
+              <div className="hidden sm:flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--muted)]">
+                <Link href="/" className="hover:text-[var(--foreground)] transition-colors">
+                  CANKZ
                 </Link>
-                <span className="text-stone-300 dark:text-slate-700">/</span>
-                <span className="font-semibold text-amber-700 dark:text-amber-200/90">Edited Songs</span>
+                <span>/</span>
+                <span className="text-[var(--accent-tone)]">Edited Songs</span>
               </div>
             </div>
             <ThemeToggle />
@@ -37,12 +37,19 @@ export default function SongsPage() {
         </div>
       </nav>
 
-      {/* Songs Section */}
-      <EditedSongs isPage={true} />
+      {/* Full Songs Catalogue */}
+      <div className="flex-1">
+        <EditedSongs isPage={true} />
+      </div>
 
-      {/* Footer */}
-      <footer className="border-t border-stone-200 py-8 text-center text-xs text-stone-500 dark:border-white/10 dark:text-slate-500">
-        <p>© 2026 CANKZ. All rights reserved.</p>
+      {/* Minimal Editorial Footer */}
+      <footer className="py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-[var(--muted)] sm:flex-row sm:px-6 lg:px-8">
+          <span className="font-display font-bold tracking-[0.16em] text-[var(--foreground)]">
+            CANKZ
+          </span>
+          <p className="font-mono text-[11px]">© 2026 CANKZ. All rights reserved.</p>
+        </div>
       </footer>
     </main>
   );

@@ -49,8 +49,8 @@ const nextConfig: NextConfig = {
       ? "'self' 'unsafe-inline'"
       : "'self' 'unsafe-inline' 'unsafe-eval'";
     const imgSrc = supabaseHost
-      ? `'self' data: blob: https://${supabaseHost}`
-      : "'self' data: blob: https://*.supabase.co";
+      ? `'self' data: blob: https://${supabaseHost} https://i.ytimg.com`
+      : "'self' data: blob: https://*.supabase.co https://i.ytimg.com";
     const connectSrc = supabaseHost
       ? `'self' https://${supabaseHost} wss://${supabaseHost}`
       : "'self' https://*.supabase.co wss://*.supabase.co";

@@ -1,14 +1,22 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Mail, MapPin, MessageCircle, Send, Youtube } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Send } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
 
 const socials = [
   { name: 'Instagram', href: 'https://instagram.com/rafacankz', label: '@rafacankz' },
-  { name: 'SoundCloud', href: 'https://soundcloud.com/cankz-685282173?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing', label: 'CANKZ' },
+  {
+    name: 'SoundCloud',
+    href: 'https://soundcloud.com/cankz-685282173?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing',
+    label: 'CANKZ',
+  },
   { name: 'TikTok', href: 'https://tiktok.com/@rafanuf', label: '@rafanuf' },
-  { name: 'YouTube', href: 'https://youtube.com/@rafacankz?si=iylGlp16BNvfYxqo', label: 'CANKZ' },
+  {
+    name: 'YouTube',
+    href: 'https://youtube.com/@rafacankz?si=iylGlp16BNvfYxqo',
+    label: '@rafacankz',
+  },
 ];
 
 export default function Contact() {
@@ -74,35 +82,43 @@ export default function Contact() {
     : `+${settings.whatsapp_number}`;
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-stone-50 pt-10 sm:pt-14 pb-16 sm:pb-24 scroll-mt-14 sm:scroll-mt-16 dark:bg-slate-950">
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-6 sm:mb-8 max-w-3xl text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-700 dark:border-amber-400/25 dark:bg-slate-900/80 dark:text-amber-200">
-            <MessageCircle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" /> Booking Desk
+    <section id="contact" className="pt-14 pb-12 sm:pt-20 sm:pb-16 scroll-mt-16">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Editorial Header */}
+        <div className="flex flex-col gap-2 border-b border-[var(--hairline)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--accent-tone)]">
+              Booking Desk
+            </span>
+            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
+              Get In Touch &amp; Bookings
+            </h2>
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-4xl lg:text-5xl dark:text-white">
-            Get In Touch &amp; Booking
-          </h2>
-          <p className="mt-3 sm:mt-4 text-sm text-stone-600 sm:text-lg dark:text-slate-400">
-            Clubs, private events/parties, coffee shop gigs, rooftop sessions, corporate events &amp; weddings. Direct contact below — response within 24 hours.
+          <p className="max-w-md text-xs sm:text-sm text-[var(--muted)] sm:text-right">
+            Available for clubs, private parties, rooftop sessions, corporate events &amp; weddings — response within 24 hours.
           </p>
         </div>
 
-        <div className="mx-auto max-w-3xl space-y-6">
-          {/* Quick Booking Inquiry Form */}
-          <div className="glass-panel rounded-3xl border border-stone-200/90 bg-white/90 p-5 sm:p-8 shadow-sm dark:border-amber-400/25 dark:bg-slate-900/60 dark:shadow-xl">
-            <h3 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2 dark:text-white">
-              <MessageCircle className="h-5 w-5 text-amber-600 dark:text-amber-300" />
-              Quick Booking Inquiry
-            </h3>
-            <p className="mt-1 text-xs text-stone-500 dark:text-slate-400">
-              Fill in your event details below to automatically generate a structured booking message on WhatsApp.
-            </p>
+        {/* 2-Column Side-by-Side Booking Desk on Desktop */}
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-8">
+          {/* Left: Structured WhatsApp Inquiry Form */}
+          <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] p-5 sm:p-7 lg:col-span-7">
+            <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-4">
+              <div>
+                <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--foreground)]">
+                  Quick Booking Inquiry
+                </h3>
+                <p className="mt-0.5 text-xs text-[var(--muted)]">
+                  Generates a structured booking brief directly in WhatsApp.
+                </p>
+              </div>
+              <MessageCircle className="h-5 w-5 shrink-0 text-[var(--accent-tone)]" />
+            </div>
 
-            <form onSubmit={handleBookingSubmit} className="mt-5 space-y-3.5 sm:space-y-4">
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <form onSubmit={handleBookingSubmit} className="mt-5 space-y-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-stone-700 mb-1.5 dark:text-slate-300">
+                  <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
                     Organizer / Event Name
                   </label>
                   <input
@@ -111,24 +127,24 @@ export default function Contact() {
                     placeholder="e.g. Peggasus Club / Sarah"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs sm:text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-amber-500 focus:ring-1 focus:ring-amber-500/40 dark:border-white/10 dark:bg-slate-950/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-amber-400/50 dark:focus:ring-0"
+                    className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--background)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--muted)]/60 outline-none transition-colors focus:border-[var(--accent-border)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-stone-700 mb-1.5 dark:text-slate-300">
+                  <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
                     Planned Event Date
                   </label>
                   <input
                     type="date"
                     value={form.eventDate}
                     onChange={(e) => setForm({ ...form, eventDate: e.target.value })}
-                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs sm:text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-amber-500 focus:ring-1 focus:ring-amber-500/40 dark:border-white/10 dark:bg-slate-950/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-amber-400/50 dark:focus:ring-0"
+                    className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--background)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--foreground)] outline-none transition-colors focus:border-[var(--accent-border)]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-stone-700 mb-1.5 dark:text-slate-300">
+                <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
                   Venue / Event Location
                 </label>
                 <input
@@ -136,99 +152,143 @@ export default function Contact() {
                   placeholder="e.g. Yogyakarta / Rooftop Session / Private Club"
                   value={form.venue}
                   onChange={(e) => setForm({ ...form, venue: e.target.value })}
-                  className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs sm:text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-amber-500 focus:ring-1 focus:ring-amber-500/40 dark:border-white/10 dark:bg-slate-950/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-amber-400/50 dark:focus:ring-0"
+                  className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--background)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--muted)]/60 outline-none transition-colors focus:border-[var(--accent-border)]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-stone-700 mb-1.5 dark:text-slate-300">
-                  Additional Notes (Set Duration / Genre Preference)
+                <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                  Set Duration &amp; Genre Notes
                 </label>
                 <textarea
-                  rows={2}
-                  placeholder="e.g. 2-hour set, Commercial EDM & Bass House..."
+                  rows={3}
+                  placeholder="e.g. 2-hour set, Commercial EDM, Afro House & UKG..."
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs sm:text-sm text-stone-900 placeholder-stone-400 outline-none transition focus:border-amber-500 focus:ring-1 focus:ring-amber-500/40 resize-none dark:border-white/10 dark:bg-slate-950/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-amber-400/50 dark:focus:ring-0"
+                  className="w-full resize-none rounded-xl border border-[var(--hairline-strong)] bg-[var(--background)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--muted)]/60 outline-none transition-colors focus:border-[var(--accent-border)]"
                 />
               </div>
 
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span className="text-[11px] text-stone-500 dark:text-slate-400">
-                  Pre-formatted message will open directly in your WhatsApp.
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+                <span className="text-[11px] text-[var(--muted)]">
+                  Opens directly in WhatsApp with pre-filled details.
                 </span>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-950 hover:bg-amber-300 transition shadow-md"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[var(--cta-bg)] px-5 py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[var(--cta-fg)] transition-colors hover:bg-[var(--cta-hover)] cursor-pointer"
                 >
-                  <Send className="h-4 w-4" />
+                  <Send className="h-3.5 w-3.5" />
                   Send via WhatsApp
                 </button>
               </div>
             </form>
           </div>
 
-          <div className="glass-panel rounded-3xl border border-stone-200/90 bg-white/90 p-5 sm:p-8 shadow-sm dark:border-white/10 dark:bg-slate-900/60 dark:shadow-none">
-            <h3 className="text-xl sm:text-2xl font-bold text-stone-900 text-center sm:text-left dark:text-white">Direct Contact</h3>
-            <div className="mt-6 space-y-3.5 sm:space-y-4">
+          {/* Right: Direct Desk & Social Index */}
+          <div className="flex flex-col gap-5 lg:col-span-5">
+            {/* Direct Channels */}
+            <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] divide-y divide-[var(--hairline)]">
               <a
                 href={defaultWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-stone-200 bg-stone-50 p-3.5 sm:p-4 text-amber-700 transition hover:border-amber-500 hover:bg-white hover:shadow-sm dark:border-amber-400/25 dark:bg-slate-900/70 dark:text-amber-200 dark:hover:border-amber-300 dark:hover:bg-slate-900/70 dark:hover:shadow-md"
+                className="group flex items-center justify-between gap-3 p-4 sm:p-5 transition-colors hover:bg-[var(--surface-muted)]"
               >
-                <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-amber-600 dark:text-amber-200" />
-                <span className="min-w-0">
-                  <span className="block text-sm font-bold text-stone-900 dark:text-white">WhatsApp Booking</span>
-                  <span className="text-xs sm:text-sm text-amber-700 dark:text-amber-200/90 break-all">{displayWaNumber}</span>
-                </span>
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--background)] text-[var(--accent-tone)]">
+                    <MessageCircle className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block font-mono text-[10px] uppercase tracking-widest text-[var(--muted)]">
+                      Direct WhatsApp
+                    </span>
+                    <span className="block text-sm font-semibold text-[var(--foreground)] truncate">
+                      {displayWaNumber}
+                    </span>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--muted)] transition-colors group-hover:text-[var(--accent-tone)]" />
               </a>
 
               <a
                 href={`mailto:${settings.booking_email}`}
-                className="flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-stone-200 bg-stone-50 p-3.5 sm:p-4 text-amber-700 transition hover:border-amber-500 hover:bg-white hover:shadow-sm dark:border-amber-400/25 dark:bg-slate-900/70 dark:text-amber-200 dark:hover:border-amber-300 dark:hover:bg-slate-900/70 dark:hover:shadow-md"
+                className="group flex items-center justify-between gap-3 p-4 sm:p-5 transition-colors hover:bg-[var(--surface-muted)]"
               >
-                <Mail className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-amber-600 dark:text-amber-200" />
-                <span className="min-w-0">
-                  <span className="block text-sm font-bold text-stone-900 dark:text-white">Email Booking</span>
-                  <span className="text-xs sm:text-sm text-amber-700 dark:text-amber-200/90 break-all">{settings.booking_email}</span>
-                </span>
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--background)] text-[var(--accent-tone)]">
+                    <Mail className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block font-mono text-[10px] uppercase tracking-widest text-[var(--muted)]">
+                      Booking Email
+                    </span>
+                    <span className="block text-sm font-semibold text-[var(--foreground)] truncate">
+                      {settings.booking_email}
+                    </span>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--muted)] transition-colors group-hover:text-[var(--accent-tone)]" />
               </a>
 
-              <div className="flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-stone-200 bg-stone-50 p-3.5 sm:p-4 text-stone-600 dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-300">
-                <MapPin className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-amber-600 dark:text-amber-200" />
-                <span className="min-w-0">
-                  <span className="block text-sm font-bold text-stone-900 dark:text-white">Based In</span>
-                  <span className="text-xs sm:text-sm text-stone-600 dark:text-slate-300">{settings.location}</span>
-                </span>
+              <div className="flex items-center gap-3.5 p-4 sm:p-5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--background)] text-[var(--accent-tone)]">
+                  <MapPin className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-widest text-[var(--muted)]">
+                    Home Base
+                  </span>
+                  <span className="block text-sm font-semibold text-[var(--foreground)]">
+                    {settings.location}
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="glass-panel rounded-3xl border border-stone-200/90 bg-white/90 p-5 sm:p-8 shadow-sm dark:border-white/10 dark:bg-slate-900/60 dark:shadow-none">
-            <h3 className="text-xl sm:text-2xl font-bold text-stone-900 text-center sm:text-left dark:text-white">Social Media</h3>
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {socials.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm transition hover:border-amber-500 hover:bg-white hover:text-amber-700 dark:border-white/10 dark:bg-slate-900/70 dark:hover:border-amber-400/35 dark:hover:bg-slate-900 dark:hover:text-amber-200"
-                >
-                  <span className="font-bold text-stone-900 dark:text-white">{social.name}</span>
-                  <span className="text-stone-500 text-xs sm:text-sm dark:text-slate-400">{social.label}</span>
-                </a>
-              ))}
+            {/* Social Directory */}
+            <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface)]">
+              <div className="border-b border-[var(--hairline)] px-4 py-3 sm:px-5">
+                <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+                  Official Channels
+                </span>
+              </div>
+              <div className="grid grid-cols-2 divide-x divide-y divide-[var(--hairline)]">
+                {socials.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between gap-1 p-3.5 sm:p-4 transition-colors hover:bg-[var(--surface-muted)]"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-sm font-semibold text-[var(--foreground)]">
+                        {social.name}
+                      </span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[var(--muted)] transition-colors group-hover:text-[var(--accent-tone)]" />
+                    </div>
+                    <span className="font-mono text-xs text-[var(--muted)] truncate">
+                      {social.label}
+                    </span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        <footer className="mt-12 sm:mt-16 border-t border-stone-200 pt-8 text-center text-xs sm:text-sm text-stone-500 dark:border-white/10 dark:text-slate-500">
-          <div className="flex items-center justify-center gap-2 font-bold text-stone-800 dark:text-slate-300">
-            <Youtube className="h-4 w-4 text-red-500" /> CANKZ
+        {/* Minimal Editorial Footer */}
+        <footer className="mt-14 sm:mt-20 flex flex-col items-center justify-between gap-3 border-t border-[var(--hairline)] pt-6 text-xs text-[var(--muted)] sm:flex-row">
+          <div className="flex items-center gap-2.5">
+            <span className="font-display font-bold tracking-[0.16em] text-[var(--foreground)]">
+              CANKZ
+            </span>
+            <span>·</span>
+            <span className="font-mono text-[11px] uppercase tracking-wider">
+              Sleman, Yogyakarta
+            </span>
           </div>
-          <p className="mt-2">© 2026 CANKZ. All rights reserved.</p>
+          <p className="font-mono text-[11px]">© 2026 CANKZ. All rights reserved.</p>
         </footer>
       </div>
     </section>

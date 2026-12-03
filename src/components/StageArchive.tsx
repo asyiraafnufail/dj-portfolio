@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Camera, Maximize2, X } from 'lucide-react';
+import { ArrowUpRight, Camera, Maximize2, X } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
 import { sanitizeImageUrl } from '@/src/lib/url.mjs';
 
@@ -19,9 +19,11 @@ interface StageArchiveProps {
 
 function StagePhotoCard({
   photo,
+  featured = false,
   onSelect,
 }: {
   photo: StagePhoto;
+  featured?: boolean;
   onSelect: () => void;
 }) {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -31,14 +33,13 @@ function StagePhotoCard({
       type="button"
       onClick={onSelect}
       aria-label="View photo in full size"
-      className="group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-stone-200 bg-white/90 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-500 hover:shadow-md focus:outline-none focus:ring-1 focus:ring-amber-500 dark:border-white/10 dark:bg-slate-900/40 dark:shadow-none dark:hover:border-amber-400/35 dark:hover:shadow-xl dark:focus:ring-amber-400/50"
+      className={`group relative w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] transition-colors duration-200 hover:border-[var(--accent-border)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-border)] cursor-pointer ${
+        featured ? 'aspect-[4/5] md:aspect-auto md:h-full md:min-h-[420px]' : 'aspect-[3/4]'
+      }`}
     >
-      {/* Skeleton overlay pulsing sampai gambar selesai diunduh & dirender */}
       {!imageLoaded && (
-        <div className="absolute inset-0 z-10 bg-stone-100/90 animate-pulse flex flex-col items-center justify-center gap-2 dark:bg-slate-950/90">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-300/40 bg-stone-200/50 text-amber-600/40 dark:border-white/5 dark:bg-white/5 dark:text-amber-200/20">
-            <Camera className="h-4 w-4" />
-          </div>
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[var(--surface-muted)] animate-pulse">
+          <Camera className="h-5 w-5 text-[var(--muted)] opacity-50" />
         </div>
       )}
 
@@ -47,17 +48,20 @@ function StagePhotoCard({
         alt="DJ CANKZ Stage Performance"
         fill
         unoptimized
-        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 45vw, 440px"
+        sizes={
+          featured
+            ? '(max-width: 768px) 100vw, 50vw'
+            : '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px'
+        }
         onLoad={() => setImageLoaded(true)}
-        className={`object-cover transition-all duration-500 group-hover:scale-105 ${
-          imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+        className={`object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
+          imageLoaded ? 'opacity-100' : 'opacity-0'
         }`}
       />
 
-      {/* Hover Dark Vignette & Expand Icon */}
-      <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/25 z-10" />
-      <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex h-8 w-8 items-center justify-center rounded-xl border border-stone-200 bg-white/90 text-stone-700 opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100 group-hover:text-amber-600 dark:border-white/10 dark:bg-slate-950/80 dark:text-slate-300 dark:group-hover:text-amber-200">
-        <Maximize2 className="h-4 w-4" />
+      <div className="absolute inset-0 bg-black/0 transition-colors duration-200 group-hover:bg-black/20 z-10" />
+      <div className="absolute bottom-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#0A0A0A]/75 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+        <Maximize2 className="h-3.5 w-3.5 text-[#D6C39E]" />
       </div>
     </button>
   );
@@ -120,70 +124,99 @@ export default function StageArchive({ isPage = false, initialPhotos = [] }: Sta
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const displayedPhotos = isPage ? photos : photos.slice(0, 4);
+  const useBento = !isPage && photos.length >= 5;
+  const displayedPhotos = isPage ? photos : useBento ? photos.slice(0, 5) : photos.slice(0, 4);
 
   return (
     <section
       id="stage-archive"
-      className={`relative overflow-hidden bg-stone-50 pb-16 sm:pb-24 scroll-mt-14 sm:scroll-mt-16 dark:bg-slate-950 ${
-        isPage ? 'pt-4 sm:pt-6' : 'pt-10 sm:pt-14'
-      }`}
+      className={`border-b border-[var(--hairline)] ${
+        isPage ? 'pt-6 pb-16 sm:pt-8 sm:pb-24' : 'py-14 sm:py-20'
+      } scroll-mt-16`}
     >
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mx-auto mb-6 sm:mb-8 max-w-3xl text-center">
-          {!isPage && (
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-700 dark:border-amber-400/25 dark:bg-slate-900/80 dark:text-amber-200">
-              <Camera className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" /> Live Moments
-            </div>
-          )}
-          <h2 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-4xl lg:text-5xl dark:text-white">
-            Stage Archive
-          </h2>
-          <p className="mt-3 sm:mt-4 text-sm text-stone-600 sm:text-lg dark:text-slate-400">
-            Raw energy, crowd connection, and stage presence captured across recent gigs.
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Editorial Header */}
+        <div className="flex flex-col gap-3 border-b border-[var(--hairline)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--accent-tone)]">
+              {isPage ? 'Full Visual Catalogue' : 'Live Moments'}
+            </span>
+            <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
+              Stage Archive
+            </h1>
+          </div>
+          <p className="max-w-md text-xs sm:text-sm text-[var(--muted)] sm:text-right">
+            Raw booth energy, crowd connection, and stage presence captured across recent sets.
           </p>
         </div>
 
-        {/* 2-Column Photo Grid Lock (3:4 Portrait Aspect Ratio) */}
-        <div className="mx-auto max-w-4xl grid grid-cols-2 gap-3 sm:gap-5">
+        {/* Gallery Content */}
+        <div className="mt-6 sm:mt-8">
           {loading ? (
-            Array.from({ length: isPage ? 8 : 4 }).map((_, idx) => (
-              <div
-                key={`skel-${idx}`}
-                className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-stone-200 bg-white/70 animate-pulse flex flex-col items-center justify-center gap-2 dark:border-white/5 dark:bg-slate-900/60"
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-stone-100 dark:border-white/5 dark:bg-white/5">
-                  <Camera className="h-4 w-4 text-amber-600/40 dark:text-amber-200/20" />
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+              {Array.from({ length: isPage ? 8 : 4 }).map((_, idx) => (
+                <div
+                  key={`stage-skel-${idx}`}
+                  className="aspect-[3/4] w-full rounded-2xl border border-[var(--hairline)] bg-[var(--surface-muted)] animate-pulse"
+                />
+              ))}
+            </div>
+          ) : displayedPhotos.length > 0 ? (
+            useBento ? (
+              /* Asymmetric 1 + 4 Editorial Bento (Zero head-cropping portrait ratios) */
+              <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-12">
+                <div className="md:col-span-6">
+                  <StagePhotoCard
+                    photo={displayedPhotos[0]}
+                    featured={true}
+                    onSelect={() => setSelectedPhoto(displayedPhotos[0])}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 md:col-span-6">
+                  {displayedPhotos.slice(1, 5).map((photo) => (
+                    <StagePhotoCard
+                      key={photo.id}
+                      photo={photo}
+                      onSelect={() => setSelectedPhoto(photo)}
+                    />
+                  ))}
                 </div>
               </div>
-            ))
-          ) : photos.length === 0 ? (
-            <div className="col-span-2 rounded-2xl border border-stone-200 bg-white p-8 text-center text-xs sm:text-sm text-stone-500 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-400">
-              <Camera className="mx-auto mb-2.5 h-6 w-6 text-stone-400 dark:text-slate-600" />
-              No live stage photos uploaded yet.
-            </div>
+            ) : (
+              /* Clean Responsive Portrait Grid (2 cols mobile, 3-4 cols tablet/desktop) */
+              <div
+                className={`grid grid-cols-2 gap-3 sm:gap-4 ${
+                  isPage ? 'md:grid-cols-3 lg:grid-cols-4' : 'md:grid-cols-4'
+                }`}
+              >
+                {displayedPhotos.map((photo) => (
+                  <StagePhotoCard
+                    key={photo.id}
+                    photo={photo}
+                    onSelect={() => setSelectedPhoto(photo)}
+                  />
+                ))}
+              </div>
+            )
           ) : (
-            displayedPhotos.map((photo) => (
-              <StagePhotoCard
-                key={photo.id}
-                photo={photo}
-                onSelect={() => setSelectedPhoto(photo)}
-              />
-            ))
+            <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] p-10 text-center">
+              <Camera className="mx-auto mb-2.5 h-6 w-6 text-[var(--muted)]" />
+              <p className="text-xs sm:text-sm text-[var(--muted)]">
+                Stage photos have not been uploaded yet.
+              </p>
+            </div>
           )}
         </div>
 
-        {/* View All Button - only shown on homepage preview if there are photos */}
-        {!isPage && !loading && photos.length > 0 && (
-          <div className="mt-8 sm:mt-10 flex justify-center">
+        {/* View All CTA on Homepage */}
+        {!isPage && (
+          <div className="mt-7 sm:mt-8 flex justify-center sm:justify-end">
             <Link
               href="/gallery"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-950 shadow-md transition hover:bg-amber-300 hover:shadow-amber-400/20"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[var(--cta-bg)] px-5 py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[var(--cta-fg)] transition-colors hover:bg-[var(--cta-hover)]"
             >
-              <Camera className="h-4 w-4" />
-              View All Photos
-              <ArrowRight className="h-3.5 w-3.5" />
+              View All Stage Photos
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         )}
@@ -194,35 +227,30 @@ export default function StageArchive({ isPage = false, initialPhotos = [] }: Sta
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4 backdrop-blur-md dark:bg-slate-950/90"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
           onClick={() => setSelectedPhoto(null)}
         >
+          <button
+            type="button"
+            onClick={() => setSelectedPhoto(null)}
+            aria-label="Close photo preview"
+            className="absolute right-4 top-4 sm:right-6 sm:top-6 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#141413] text-white transition hover:border-[#D6C39E] hover:text-[#D6C39E] cursor-pointer"
+          >
+            <X className="h-5 w-5" />
+          </button>
+
           <div
-            className="relative flex max-h-[90vh] max-w-xl flex-col items-center overflow-hidden rounded-2xl border border-amber-500/30 bg-white p-2 sm:p-3 shadow-2xl dark:border-amber-400/30 dark:bg-slate-900"
+            className="relative h-[82vh] w-full max-w-3xl overflow-hidden rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close button */}
-            <button
-              type="button"
-              onClick={() => setSelectedPhoto(null)}
-              aria-label="Close photo"
-              className="absolute right-4 top-4 z-10 rounded-lg border border-stone-200 bg-white/90 p-1.5 text-stone-600 transition hover:border-amber-500 hover:text-stone-900 dark:border-white/10 dark:bg-slate-950/80 dark:text-slate-400 dark:hover:border-amber-400/30 dark:hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            {/* Photo in 3:4 portrait */}
-            <div className="relative aspect-[3/4] h-[75vh] max-h-[640px] w-auto overflow-hidden rounded-xl bg-stone-100 dark:bg-slate-950">
-              <Image
-                src={selectedPhoto.imageUrl}
-                alt="DJ CANKZ Stage Performance Full"
-                fill
-                priority
-                unoptimized
-                sizes="(max-width: 768px) 90vw, 600px"
-                className="object-contain"
-              />
-            </div>
+            <Image
+              src={selectedPhoto.imageUrl}
+              alt="DJ CANKZ Stage Performance Full View"
+              fill
+              unoptimized
+              sizes="100vw"
+              className="object-contain"
+            />
           </div>
         </div>
       )}

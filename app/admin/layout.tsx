@@ -28,7 +28,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-stone-50 text-xs font-medium text-stone-500 dark:bg-slate-950 dark:text-slate-400">
+        <div className="flex min-h-screen items-center justify-center bg-[var(--background)] font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
           Verifying admin session...
         </div>
       }

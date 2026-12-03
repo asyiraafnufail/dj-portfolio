@@ -55,14 +55,14 @@ export default function ThemeToggle({ className = '' }: ThemeToggleProps) {
       onClick={toggleTheme}
       aria-label={isDark === false ? 'Switch to dark mode' : 'Switch to light mode'}
       title={isDark === false ? 'Switch to dark mode' : 'Switch to light mode'}
-      className={`relative inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 shadow-sm transition-all duration-200 hover:border-amber-500 hover:text-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/40 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-400/40 dark:hover:text-amber-300 dark:focus:ring-amber-400/40 ${className}`}
+      className={`relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--hairline)] bg-[var(--surface)] text-[var(--foreground)] transition-colors duration-200 hover:border-[var(--accent-border)] hover:text-[var(--accent-tone)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-border)] cursor-pointer ${className}`}
     >
       {isDark === null ? (
-        <Sun className="h-4 w-4 sm:h-4.5 sm:w-4.5 opacity-60" />
+        <Sun className="h-4 w-4 opacity-50" />
       ) : isDark ? (
-        <Sun className="h-4 w-4 sm:h-4.5 sm:w-4.5 text-amber-300 transition-transform duration-200 rotate-0 hover:rotate-12" />
+        <Sun className="h-4 w-4 text-[var(--accent-tone)] transition-transform duration-200 hover:rotate-12" />
       ) : (
-        <Moon className="h-4 w-4 sm:h-4.5 sm:w-4.5 text-amber-600 transition-transform duration-200 -rotate-12 hover:rotate-0" />
+        <Moon className="h-4 w-4 text-[var(--accent-tone)] transition-transform duration-200 -rotate-12 hover:rotate-0" />
       )}
     </button>
   );

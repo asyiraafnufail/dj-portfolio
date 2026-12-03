@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Disc3, Download, ExternalLink, Music2, Search, X } from 'lucide-react';
+import { ArrowUpRight, Disc3, Download, ExternalLink, Search, X } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
 import { sanitizeExternalUrl } from '@/src/lib/url.mjs';
 
@@ -13,7 +13,6 @@ interface EditedSong {
   genre: string;
   quality: string;
   link: string;
-  border: string;
 }
 
 const editedSongs: EditedSong[] = [
@@ -24,7 +23,6 @@ const editedSongs: EditedSong[] = [
     genre: 'Bounce',
     quality: 'WAV',
     link: 'https://drive.google.com/file/d/1CewJEqndnuiyut7k0_y-QvuDDGFQDFg2/view?usp=sharing',
-    border: 'border-amber-400/25',
   },
   {
     id: '2',
@@ -33,7 +31,6 @@ const editedSongs: EditedSong[] = [
     genre: 'Dance-Pop',
     quality: 'MP3 (320Kbps)',
     link: 'https://drive.google.com/file/d/1j5lxmkLbsM43tFEh10YuNm0x3rv0H8Eu/view?usp=drive_link',
-    border: 'border-stone-400/25',
   },
   {
     id: '3',
@@ -42,7 +39,6 @@ const editedSongs: EditedSong[] = [
     genre: 'UK Garage (UKG)',
     quality: 'WAV',
     link: 'https://soundcloud.com',
-    border: 'border-slate-400/25',
   },
   {
     id: '4',
@@ -51,7 +47,6 @@ const editedSongs: EditedSong[] = [
     genre: 'Indo Bounce',
     quality: 'MP3 (320Kbps)',
     link: 'https://soundcloud.com',
-    border: 'border-amber-400/25',
   },
   {
     id: '5',
@@ -60,7 +55,6 @@ const editedSongs: EditedSong[] = [
     genre: 'Bassline Bounce',
     quality: 'WAV',
     link: 'https://soundcloud.com',
-    border: 'border-stone-400/25',
   },
   {
     id: '6',
@@ -69,7 +63,6 @@ const editedSongs: EditedSong[] = [
     genre: 'Jersey Club',
     quality: 'MP3 (320Kbps)',
     link: 'https://soundcloud.com',
-    border: 'border-slate-400/25',
   },
 ];
 
@@ -101,7 +94,6 @@ export default function EditedSongs({ isPage = false }: EditedSongsProps) {
               genre: d.genre,
               quality: d.quality,
               link: sanitizeExternalUrl(d.link) || '#',
-              border: d.border || 'border-amber-400/25',
             }))
           );
         } else {
@@ -117,29 +109,6 @@ export default function EditedSongs({ isPage = false }: EditedSongsProps) {
     fetchSongs();
   }, []);
 
-  const displayedSongs = isPage
-    ? songList.filter((song) => {
-        const q = searchQuery.toLowerCase().trim();
-        if (!q) return true;
-        return (
-          song.title.toLowerCase().includes(q) ||
-          song.originalArtist.toLowerCase().includes(q) ||
-          song.genre.toLowerCase().includes(q)
-        );
-      })
-    : songList.slice(0, 6);
-
-  useEffect(() => {
-    if (selectedSong) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [selectedSong]);
-
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedSong(null);
@@ -148,47 +117,59 @@ export default function EditedSongs({ isPage = false }: EditedSongsProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const displayedSongs = isPage
+    ? songList.filter((song) => {
+        if (!searchQuery.trim()) return true;
+        const q = searchQuery.toLowerCase();
+        return (
+          song.title.toLowerCase().includes(q) ||
+          song.originalArtist.toLowerCase().includes(q) ||
+          song.genre.toLowerCase().includes(q)
+        );
+      })
+    : songList.slice(0, 6);
+
   return (
     <section
       id="edited-songs"
-      className={`relative overflow-hidden bg-stone-50 pb-16 sm:pb-24 scroll-mt-14 sm:scroll-mt-16 dark:bg-slate-950 ${
-        isPage ? 'pt-4 sm:pt-6' : 'pt-10 sm:pt-14'
-      }`}
+      className={`border-b border-[var(--hairline)] ${
+        isPage ? 'pt-6 pb-16 sm:pt-8 sm:pb-24' : 'py-14 sm:py-20'
+      } scroll-mt-16`}
     >
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-6 sm:mb-8 max-w-3xl text-center">
-          {!isPage && (
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-700 dark:border-amber-400/25 dark:bg-slate-900/80 dark:text-amber-200">
-              <Music2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" /> Bootlegs &amp; Edits
-            </div>
-          )}
-          <h2 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-4xl lg:text-5xl dark:text-white">
-            My Edited Songs
-          </h2>
-          <p className="mt-3 sm:mt-4 text-sm text-stone-600 sm:text-lg dark:text-slate-400">
-            Custom edits, club bootlegs, and genre flips crafted by CANKZ for your creative mixing.
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Editorial Header */}
+        <div className="flex flex-col gap-2 border-b border-[var(--hairline)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--accent-tone)]">
+              {isPage ? 'Complete Track Catalogue' : 'Bootlegs & Flips'}
+            </span>
+            <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
+              My Edited Songs
+            </h1>
+          </div>
+          <p className="max-w-md text-xs sm:text-sm text-[var(--muted)] sm:text-right">
+            Club-ready custom edits, bootlegs, and genre flips crafted for DJ sets.
           </p>
         </div>
 
-        {/* Search Bar - only shown on dedicated page */}
+        {/* Real-time Search Bar on /songs */}
         {isPage && (
-          <div className="mx-auto mb-6 sm:mb-8 max-w-md">
-            <div className="relative flex items-center">
-              <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-amber-600 dark:text-amber-200/70" />
+          <div className="mt-6">
+            <div className="relative max-w-md">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search title, artist, or genre..."
-                aria-label="Search edited songs"
-                className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pl-10 pr-9 text-xs sm:text-sm text-stone-900 placeholder-stone-400 shadow-sm outline-none transition focus:border-amber-500 focus:bg-white focus:ring-1 focus:ring-amber-500/40 dark:border-amber-400/25 dark:bg-slate-900/60 dark:text-white dark:placeholder-slate-400 dark:focus:border-amber-400/60 dark:focus:bg-slate-900/90 dark:focus:ring-amber-400/40"
+                placeholder="Search track title, artist, or genre..."
+                className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface)] py-2.5 pl-10 pr-9 text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--muted)] outline-none transition-colors focus:border-[var(--accent-border)]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-3 rounded-md p-1 text-stone-400 transition hover:text-stone-900 dark:text-slate-400 dark:hover:text-white"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[var(--muted)] hover:text-[var(--foreground)] cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -197,165 +178,188 @@ export default function EditedSongs({ isPage = false }: EditedSongsProps) {
           </div>
         )}
 
-        {loading ? (
-          <div className="mx-auto max-w-4xl grid grid-cols-2 gap-3 sm:gap-5">
-            {Array.from({ length: isPage ? 8 : 6 }).map((_, idx) => (
-              <div
-                key={`song-skel-${idx}`}
-                className="glass-panel flex flex-col justify-between rounded-2xl border border-stone-200 bg-white/70 p-3 sm:p-4 animate-pulse dark:border-white/5 dark:bg-slate-900/40"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-1">
-                    <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl border border-stone-200 bg-stone-100 dark:border-white/5 dark:bg-white/5" />
-                    <div className="h-4 w-16 sm:w-20 rounded-full bg-stone-200 dark:bg-white/5" />
+        {/* Tracklist Crate Container */}
+        <div className="mt-6 sm:mt-8">
+          {loading ? (
+            <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] divide-y divide-[var(--hairline)]">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div
+                  key={`song-skel-${idx}`}
+                  className="flex items-center justify-between px-4 py-4 sm:px-6 animate-pulse"
+                >
+                  <div className="space-y-2">
+                    <div className="h-4 w-48 rounded bg-[var(--surface-muted)]" />
+                    <div className="h-3 w-32 rounded bg-[var(--surface-muted)]" />
                   </div>
-                  <div className="mt-2.5 sm:mt-3 space-y-1.5">
-                    <div className="h-3.5 sm:h-4 w-3/4 rounded-md bg-stone-200 dark:bg-white/10" />
-                    <div className="h-3 w-1/2 rounded-md bg-stone-100 dark:bg-white/5" />
-                    <div className="h-2.5 w-1/3 rounded-md bg-amber-500/10 dark:bg-amber-400/10" />
-                  </div>
+                  <div className="h-8 w-24 rounded-lg bg-[var(--surface-muted)]" />
                 </div>
-                <div className="mt-3 sm:mt-4 flex items-center justify-center border-t border-stone-100 pt-2.5 sm:pt-3 dark:border-white/5">
-                  <div className="h-3 w-16 rounded-md bg-stone-200 dark:bg-white/5" />
-                </div>
+              ))}
+            </div>
+          ) : displayedSongs.length > 0 ? (
+            <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface)]">
+              {/* Desktop Column Header */}
+              <div className="hidden md:grid md:grid-cols-12 items-center border-b border-[var(--hairline)] bg-[var(--surface-muted)]/60 px-6 py-2.5 font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+                <div className="col-span-6"># &nbsp;&nbsp;Track &amp; Artist</div>
+                <div className="col-span-3">Genre</div>
+                <div className="col-span-1">Format</div>
+                <div className="col-span-2 text-right">Action</div>
               </div>
-            ))}
-          </div>
-        ) : displayedSongs.length > 0 ? (
-          <div className="mx-auto max-w-4xl grid grid-cols-2 gap-3 sm:gap-5">
-            {displayedSongs.map((song) => (
-              <div
-                key={song.id}
-                className="glass-panel group flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white/90 p-3 sm:p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-500 hover:shadow-md dark:border-white/5 dark:bg-slate-900/40 dark:shadow-none dark:hover:border-amber-400/35 dark:hover:shadow-xl"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-1">
-                    <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl border border-stone-200 bg-stone-100 text-amber-600 transition group-hover:text-amber-700 dark:border-white/10 dark:bg-slate-950/80 dark:text-amber-200 dark:group-hover:text-amber-100">
-                      <Disc3 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+
+              <div className="divide-y divide-[var(--hairline)]">
+                {displayedSongs.map((song, idx) => {
+                  const num = String(idx + 1).padStart(2, '0');
+                  const shortQuality = song.quality.toUpperCase().includes('WAV') ? 'WAV' : '320K';
+                  return (
+                    <div
+                      key={song.id}
+                      onClick={() => setSelectedSong(song)}
+                      className="group flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 transition-colors duration-150 hover:bg-[var(--surface-muted)] md:grid md:grid-cols-12 cursor-pointer"
+                    >
+                      {/* Title & Artist */}
+                      <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 md:col-span-6">
+                        <span className="mt-0.5 sm:mt-0 font-mono text-xs text-[var(--accent-tone)] shrink-0">
+                          {num}
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="font-display text-sm sm:text-base font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent-tone)] break-words md:truncate">
+                            {song.title}
+                          </h3>
+                          <p className="mt-0.5 text-xs text-[var(--muted)] truncate">
+                            {song.originalArtist}
+                          </p>
+                          {/* Mobile compact metadata row */}
+                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 md:hidden">
+                            <span className="rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent-tone)]">
+                              {song.genre}
+                            </span>
+                            <span className="font-mono text-[10px] uppercase text-[var(--muted)]">
+                              · {shortQuality}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Desktop Genre */}
+                      <div className="hidden md:flex md:col-span-3 items-center pr-2">
+                        <span className="rounded-full border border-[var(--hairline-strong)] bg-[var(--background)] px-2.5 py-1 text-xs font-medium text-[var(--foreground)] truncate">
+                          {song.genre}
+                        </span>
+                      </div>
+
+                      {/* Desktop Quality */}
+                      <div className="hidden md:flex md:col-span-1 items-center">
+                        <span className="font-mono text-xs font-medium text-[var(--accent-tone)]">
+                          {shortQuality}
+                        </span>
+                      </div>
+
+                      {/* Download Trigger */}
+                      <div className="shrink-0 md:col-span-2 md:flex md:justify-end">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedSong(song);
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--hairline-strong)] bg-[var(--background)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors group-hover:border-[var(--accent-border)] group-hover:text-[var(--accent-tone)] cursor-pointer"
+                        >
+                          <Download className="h-3.5 w-3.5 text-[var(--accent-tone)]" />
+                          <span className="hidden sm:inline">Download</span>
+                        </button>
+                      </div>
                     </div>
-                    <span className="truncate rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
-                      {song.genre}
-                    </span>
-                  </div>
-
-                  <div className="mt-2.5 sm:mt-3">
-                    <h3 className="line-clamp-1 text-xs sm:text-sm font-bold text-stone-900 transition group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-100">
-                      {song.title}
-                    </h3>
-                    <p className="line-clamp-1 mt-0.5 text-[11px] sm:text-xs text-stone-500 dark:text-slate-400">
-                      {song.originalArtist}
-                    </p>
-                    <p className="mt-1 text-[10px] sm:text-[11px] font-semibold text-amber-700 dark:font-medium dark:text-amber-200/90">
-                      Quality: {song.quality}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-3 sm:mt-4 flex items-center justify-center border-t border-stone-100 pt-2.5 sm:pt-3 text-[11px] sm:text-xs text-stone-500 dark:border-white/5 dark:text-slate-400">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSong(song)}
-                    className="inline-flex items-center gap-1 font-semibold text-stone-900 transition hover:text-amber-600 dark:text-white dark:hover:text-amber-200"
-                  >
-                    <Download className="h-3 w-3 text-amber-600 dark:text-amber-300" />
-                    Download
-                  </button>
-                </div>
+                  );
+                })}
               </div>
-            ))}
-          </div>
-        ) : (
-          <div className="mx-auto max-w-md rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm dark:border-white/10 dark:bg-slate-900/40">
-            <p className="text-xs sm:text-sm text-stone-500 dark:text-slate-400">
-              No tracks found matching &ldquo;{searchQuery}&rdquo;
-            </p>
-            <button
-              type="button"
-              onClick={() => setSearchQuery('')}
-              className="mt-3 text-xs font-semibold text-amber-600 underline underline-offset-4 hover:text-amber-700 dark:text-amber-200 dark:hover:text-white"
-            >
-              Clear search
-            </button>
-          </div>
-        )}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] p-10 text-center">
+              <p className="text-xs sm:text-sm text-[var(--muted)]">
+                No tracks found matching &ldquo;{searchQuery}&rdquo;
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="mt-3 text-xs font-semibold text-[var(--accent-tone)] underline underline-offset-4 cursor-pointer"
+              >
+                Clear search
+              </button>
+            </div>
+          )}
+        </div>
 
-        {/* View All Button - only shown on homepage preview */}
+        {/* View All Button on Homepage */}
         {!isPage && (
-          <div className="mt-8 sm:mt-10 flex justify-center">
+          <div className="mt-7 sm:mt-8 flex justify-center sm:justify-end">
             <Link
               href="/songs"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-950 shadow-lg transition hover:bg-amber-300 hover:shadow-amber-400/20"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[var(--cta-bg)] px-5 py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[var(--cta-fg)] transition-colors hover:bg-[var(--cta-hover)]"
             >
-              <Music2 className="h-4 w-4" />
               View All Edited Songs
-              <ArrowRight className="h-4 w-4" />
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         )}
       </div>
 
-      {/* Modal Track Details */}
+      {/* Track Detail Download Modal */}
       {selectedSong && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4 backdrop-blur-sm dark:bg-slate-950/80"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           onClick={() => setSelectedSong(null)}
         >
           <div
-            className="relative w-full max-w-md rounded-2xl border border-amber-500/30 bg-white p-5 sm:p-6 shadow-2xl dark:border-amber-400/30 dark:bg-slate-900/95"
+            className="relative w-full max-w-md rounded-2xl border border-[var(--accent-border)] bg-[var(--surface)] p-5 sm:p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close Button */}
             <button
               type="button"
               onClick={() => setSelectedSong(null)}
               aria-label="Close dialog"
-              className="absolute right-4 top-4 rounded-lg border border-stone-200 bg-stone-100 p-1.5 text-stone-500 transition hover:border-amber-500 hover:text-stone-900 dark:border-white/10 dark:bg-slate-950/80 dark:text-slate-400 dark:hover:border-amber-400/30 dark:hover:text-white"
+              className="absolute right-4 top-4 rounded-lg border border-[var(--hairline)] bg-[var(--background)] p-1.5 text-[var(--muted)] transition hover:border-[var(--accent-border)] hover:text-[var(--foreground)] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
 
-            {/* Header info */}
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-stone-100 text-amber-600 dark:border-white/10 dark:bg-slate-950/80 dark:text-amber-200">
-                <Disc3 className="h-5 w-5" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--background)] text-[var(--accent-tone)]">
+                <Disc3 className="h-4 w-4" />
               </div>
-              <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
+              <span className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-tone)]">
                 {selectedSong.genre}
               </span>
             </div>
 
-            {/* Song details */}
             <div className="mt-4 space-y-1.5">
-              <h3 className="text-lg sm:text-xl font-extrabold text-stone-900 break-words dark:text-white">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--foreground)] break-words">
                 {selectedSong.title}
               </h3>
-              <p className="text-sm font-medium text-stone-600 break-words dark:text-slate-300">
+              <p className="text-sm text-[var(--muted)] break-words">
                 {selectedSong.originalArtist}
               </p>
               <div className="pt-2">
-                <span className="inline-block rounded-md border border-stone-200 bg-stone-100 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:border-white/10 dark:bg-slate-950/70 dark:font-medium dark:text-amber-200/90">
+                <span className="inline-block rounded-md border border-[var(--hairline)] bg-[var(--background)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent-tone)]">
                   Quality: {selectedSong.quality}
                 </span>
               </div>
             </div>
 
-            {/* CTA Download button */}
             <div className="mt-6">
               {sanitizeExternalUrl(selectedSong.link) ? (
                 <a
                   href={sanitizeExternalUrl(selectedSong.link) || '#'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-950 shadow-md transition hover:bg-amber-300 hover:shadow-amber-400/20"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--cta-bg)] px-4 py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[var(--cta-fg)] transition-colors hover:bg-[var(--cta-hover)]"
                 >
                   <Download className="h-4 w-4" />
                   Download Track
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               ) : (
-                <span className="flex w-full items-center justify-center rounded-xl border border-stone-200 bg-stone-100 px-4 py-3 text-xs font-semibold text-stone-500 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-400">
+                <span className="flex w-full items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--surface-muted)] px-4 py-3 text-xs font-semibold text-[var(--muted)]">
                   Download link unavailable
                 </span>
               )}
