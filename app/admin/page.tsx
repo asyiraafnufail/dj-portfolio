@@ -681,30 +681,15 @@ export default function AdminPage() {
       }
     }
 
-    // 2. Fallback via heic2any CDN (Chrome / Firefox / Edge)
+    // 2. Fallback via local heic2any dynamic import (Chrome / Firefox / Edge)
     if (typeof window !== 'undefined') {
-      const win = window as unknown as {
-        heic2any?: (options: { blob: Blob; toType: string; quality: number }) => Promise<Blob | Blob[]>;
-      };
-
-      if (!win.heic2any) {
-        await new Promise<void>((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
-          script.onload = () => resolve();
-          script.onerror = () => reject(new Error('Gagal memuat library konversi HEIC'));
-          document.head.appendChild(script);
-        });
-      }
-
-      if (win.heic2any) {
-        const converted = await win.heic2any({
-          blob: file,
-          toType: 'image/jpeg',
-          quality: 0.85,
-        });
-        return Array.isArray(converted) ? converted[0] : converted;
-      }
+      const { default: heic2any } = await import('heic2any');
+      const converted = await heic2any({
+        blob: file,
+        toType: 'image/jpeg',
+        quality: 0.85,
+      });
+      return Array.isArray(converted) ? converted[0] : converted;
     }
 
     throw new Error('Format HEIC tidak dapat didecode browser.');

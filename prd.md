@@ -198,8 +198,9 @@ Buat website landing page *Single Page Application* (SPA) portofolio DJ CANKZ ya
 *Sistem manajemen konten cloud-based menggunakan Supabase PostgreSQL + Auth.*
 
 - **Fitur & Arsitektur:**
-  - **Autentikasi & Proteksi Rute:**
-    - Endpoint login di `/login` dengan Next.js Edge Middleware (`middleware.ts`) memproteksi `/admin/*`.
+  - **Autentikasi & Proteksi Rute (Defense-in-Depth & Fail-Closed Lock):**
+    - Endpoint login di `/login` dengan Next.js Edge Middleware (`middleware.ts` / `src/lib/supabase/middleware.ts`) memproteksi `/admin/*` secara *fail-closed* (jika variabel env Supabase hilang, akses `/admin/*` wajib redirect ke `/login`, bukan diloloskan).
+    - Dilengkapi Server Component guard `app/admin/layout.tsx` (dibungkus `<Suspense>` sesuai standar Next.js 16 Cache Components) yang memverifikasi `supabase.auth.getUser()` di sisi server sebelum merender UI admin.
     - User terautentikasi otomatis diarahkan dari `/login` ke `/admin`, dan user tanpa sesi dialihkan ke `/login`.
   - **Control Panel Dashboard (`/admin`):**
     - 6 Tab navigasi: `songs`, `mixtapes`, `venues`, `genres`, `gallery`, `settings`.
@@ -216,6 +217,10 @@ Buat website landing page *Single Page Application* (SPA) portofolio DJ CANKZ ya
   - **Resilient Fallback Data Fetching:** Komponen publik memuat data lokal instan saat hidrasi agar nol kedip (*zero loading flash*), kemudian melakukan silent sync dengan Supabase cloud.
   - **Supabase API Key Lock (New Publishable Key Support):** Client browser, server, middleware (`src/lib/supabase/`), dan script utilitas (`scripts/`) memprioritaskan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_pub_...`) dengan fallback ke `NEXT_PUBLIC_SUPABASE_ANON_KEY` (serta `SUPABASE_SECRET_KEY` pada script seeding).
   - **Keep-Alive Automation:** GitHub Actions workflow (`.github/workflows/keep-alive-supabase.yml`) melakukan ping terjadwal tiap 3 hari ke REST API Supabase menggunakan header `-H "apikey: ..."` saja (tanpa `Authorization: Bearer` agar kompatibel dengan non-JWT publishable key) dan `curl -fsS` untuk menjaga proyek Supabase tier gratis tetap aktif (*anti-inactivity pause*).
+  - **Security Hardening Lock (URL Sanitization, CSP & Storage Limits):**
+    - Seluruh URL eksternal, gambar, dan embed dari database wajib divalidasi melalui `src/lib/url.mjs` (`https:` wajib untuk tautan/gambar eksternal; allowlist ketat `youtube.com/embed/` dan `youtube-nocookie.com/embed/` untuk iframe YouTube), baik saat input di `/admin` maupun saat render di komponen publik.
+    - Upload foto mentah di `/admin` dibatasi maksimal 20 MB di sisi client sebelum masuk ke pipeline kompresi canvas, dan bucket Supabase `stage-photos` terkunci pada `file_size_limit = 1048576` (1 MB) serta `allowed_mime_types = ['image/webp', 'image/jpeg', 'image/png']`, dengan RLS tulis yang dikunci spesifik ke email akun admin di Supabase Cloud (serta public Sign Up dimatikan).
+    - Header keamanan HTTP di `next.config.ts` mengaktifkan `Content-Security-Policy`, `Strict-Transport-Security`, `Permissions-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, dan `Referrer-Policy`.
 
 ---
 

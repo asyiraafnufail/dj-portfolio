@@ -1,37 +1,32 @@
 import type { NextConfig } from "next";
 
+const supabaseHost = (() => {
+  const raw = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!raw) return null;
+  try {
+    return new URL(raw).hostname;
+  } catch {
+    return null;
+  }
+})();
+
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**.supabase.co",
-      },
-      {
-        protocol: "https",
-        hostname: "*.supabase.co",
-      },
-      {
-        protocol: "https",
-        hostname: "**.ibb.co",
-      },
-      {
-        protocol: "https",
-        hostname: "**.ibb.co.com",
-      },
-      {
-        protocol: "https",
-        hostname: "ibb.co.com",
-      },
-      {
-        protocol: "https",
-        hostname: "ibb.co",
-      },
-      {
-        protocol: "https",
-        hostname: "i.ibb.co",
-      },
-    ],
+    remotePatterns: supabaseHost
+      ? [
+          {
+            protocol: "https",
+            hostname: supabaseHost,
+            pathname: "/storage/v1/object/public/**",
+          },
+        ]
+      : [
+          {
+            protocol: "https",
+            hostname: "*.supabase.co",
+            pathname: "/storage/v1/object/public/**",
+          },
+        ],
   },
   experimental: {
     agentFeedback: true,
@@ -51,16 +46,22 @@ const nextConfig: NextConfig = {
   async headers() {
     const isProd = process.env.NODE_ENV === "production";
     const scriptSrc = isProd
-      ? "'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"
-      : "'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
+      ? "'self' 'unsafe-inline'"
+      : "'self' 'unsafe-inline' 'unsafe-eval'";
+    const imgSrc = supabaseHost
+      ? `'self' data: blob: https://${supabaseHost}`
+      : "'self' data: blob: https://*.supabase.co";
+    const connectSrc = supabaseHost
+      ? `'self' https://${supabaseHost} wss://${supabaseHost}`
+      : "'self' https://*.supabase.co wss://*.supabase.co";
 
     const cspDirectives = [
       "default-src 'self'",
       `script-src ${scriptSrc}`,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://*.supabase.co https://*.ibb.co https://*.ibb.co.com https://ibb.co https://ibb.co.com",
+      `img-src ${imgSrc}`,
       "font-src 'self' data:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+      `connect-src ${connectSrc}`,
       "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
       "object-src 'none'",
       "base-uri 'self'",
