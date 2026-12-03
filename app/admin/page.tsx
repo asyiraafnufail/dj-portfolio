@@ -23,6 +23,7 @@ import {
   Youtube,
 } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
+import { sanitizeExternalUrl, sanitizeImageUrl, sanitizeYouTubeEmbedUrl } from '@/src/lib/url.mjs';
 import ThemeToggle from '@/src/components/ThemeToggle';
 
 type Tab = 'songs' | 'mixtapes' | 'venues' | 'genres' | 'gallery' | 'settings';
@@ -338,12 +339,18 @@ export default function AdminPage() {
     e.preventDefault();
     if (!newSong.title || !newSong.link) return;
 
+    const safeLink = sanitizeExternalUrl(newSong.link);
+    if (!safeLink) {
+      alert('Download link must be a valid https:// URL.');
+      return;
+    }
+
     const { error } = await supabase.from('edited_songs').insert({
       title: newSong.title,
       original_artist: newSong.original_artist || 'Original',
       genre: newSong.genre,
       quality: newSong.quality,
-      link: newSong.link,
+      link: safeLink,
       border: 'border-amber-400/25',
       sort_order: songs.length + 1,
     });
@@ -370,6 +377,13 @@ export default function AdminPage() {
   const handleUpdateSong = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingSong) return;
+
+    const safeLink = sanitizeExternalUrl(editingSong.link);
+    if (!safeLink) {
+      alert('Download link must be a valid https:// URL.');
+      return;
+    }
+
     const { error } = await supabase
       .from('edited_songs')
       .update({
@@ -377,7 +391,7 @@ export default function AdminPage() {
         original_artist: editingSong.original_artist,
         genre: editingSong.genre,
         quality: editingSong.quality,
-        link: editingSong.link,
+        link: safeLink,
       })
       .eq('id', editingSong.id);
 
@@ -394,10 +408,24 @@ export default function AdminPage() {
     e.preventDefault();
     if (!newMixtape.title || !newMixtape.embed_url) return;
 
+    const safeEmbedUrl = sanitizeYouTubeEmbedUrl(newMixtape.embed_url);
+    if (!safeEmbedUrl) {
+      alert('Embed URL must be a valid YouTube embed URL (https://www.youtube.com/embed/...).');
+      return;
+    }
+
+    const safeYoutubeUrl = newMixtape.youtube_url.trim()
+      ? sanitizeExternalUrl(newMixtape.youtube_url)
+      : safeEmbedUrl;
+    if (!safeYoutubeUrl) {
+      alert('YouTube URL must be a valid https:// URL.');
+      return;
+    }
+
     const { error } = await supabase.from('mixtapes').insert({
       title: newMixtape.title,
-      embed_url: newMixtape.embed_url,
-      youtube_url: newMixtape.youtube_url || newMixtape.embed_url,
+      embed_url: safeEmbedUrl,
+      youtube_url: safeYoutubeUrl,
       border: 'border-amber-400/25',
       sort_order: mixtapes.length + 1,
     });
@@ -423,12 +451,27 @@ export default function AdminPage() {
   const handleUpdateMixtape = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingMixtape) return;
+
+    const safeEmbedUrl = sanitizeYouTubeEmbedUrl(editingMixtape.embed_url);
+    if (!safeEmbedUrl) {
+      alert('Embed URL must be a valid YouTube embed URL (https://www.youtube.com/embed/...).');
+      return;
+    }
+
+    const safeYoutubeUrl = editingMixtape.youtube_url.trim()
+      ? sanitizeExternalUrl(editingMixtape.youtube_url)
+      : safeEmbedUrl;
+    if (!safeYoutubeUrl) {
+      alert('YouTube URL must be a valid https:// URL.');
+      return;
+    }
+
     const { error } = await supabase
       .from('mixtapes')
       .update({
         title: editingMixtape.title,
-        embed_url: editingMixtape.embed_url,
-        youtube_url: editingMixtape.youtube_url,
+        embed_url: safeEmbedUrl,
+        youtube_url: safeYoutubeUrl,
       })
       .eq('id', editingMixtape.id);
 
@@ -545,9 +588,15 @@ export default function AdminPage() {
     e.preventDefault();
     if (!newPhotoUrl.trim()) return;
 
+    const safePhotoUrl = sanitizeImageUrl(newPhotoUrl);
+    if (!safePhotoUrl) {
+      alert('Photo URL must be a valid https:// URL.');
+      return;
+    }
+
     const maxOrder = photos.reduce((max, p) => Math.max(max, p.sort_order || 0), 0);
     const { error } = await supabase.from('stage_photos').insert({
-      image_url: newPhotoUrl.trim(),
+      image_url: safePhotoUrl,
       sort_order: maxOrder + 1,
     });
 
@@ -748,6 +797,11 @@ export default function AdminPage() {
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 20 * 1024 * 1024) {
+      alert('File terlalu besar. Maksimal ukuran foto mentah adalah 20MB.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
     setUploading(true);
 
     try {
@@ -783,6 +837,11 @@ export default function AdminPage() {
   const handleHeroUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 20 * 1024 * 1024) {
+      alert('File terlalu besar. Maksimal ukuran foto mentah adalah 20MB.');
+      if (heroFileInputRef.current) heroFileInputRef.current.value = '';
+      return;
+    }
     setUploadingHero(true);
 
     try {
@@ -907,12 +966,19 @@ export default function AdminPage() {
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    const trimmedDriveUrl = settings.google_drive_url.trim();
+    const safeDriveUrl = trimmedDriveUrl ? sanitizeExternalUrl(trimmedDriveUrl) : '';
+    if (trimmedDriveUrl && !safeDriveUrl) {
+      alert('Google Drive URL must be a valid https:// URL.');
+      return;
+    }
+
     const { data: allSettings } = await supabase
       .from('site_settings')
       .select('id');
 
     const payload = {
-      google_drive_url: settings.google_drive_url,
+      google_drive_url: safeDriveUrl || '',
       whatsapp_number: settings.whatsapp_number,
       whatsapp_message: settings.whatsapp_message,
       booking_email: settings.booking_email,
@@ -963,6 +1029,7 @@ export default function AdminPage() {
             <Link
               href="/"
               target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 shadow-sm transition hover:border-amber-500 hover:text-amber-600 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-300 dark:shadow-none dark:hover:border-amber-400/35 dark:hover:text-white"
             >
               Live Site

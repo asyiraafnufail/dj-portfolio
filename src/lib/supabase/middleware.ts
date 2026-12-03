@@ -12,6 +12,11 @@ export async function updateSession(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !apiKey) {
+    if (request.nextUrl.pathname.startsWith('/admin')) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = '/login';
+      return NextResponse.redirect(loginUrl);
+    }
     return supabaseResponse;
   }
 

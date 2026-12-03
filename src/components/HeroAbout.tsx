@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Mail, Play, User } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
+import { sanitizeImageUrl } from '@/src/lib/url.mjs';
 
 export default function HeroAbout() {
   const [heroImage, setHeroImage] = useState<string | null>(null);
@@ -15,7 +16,7 @@ export default function HeroAbout() {
     // 1. Baca cache client-side secara asinkron agar tidak memicu cascading render
     queueMicrotask(() => {
       try {
-        const cached = localStorage.getItem('cankz_hero_image');
+        const cached = sanitizeImageUrl(localStorage.getItem('cankz_hero_image'));
         if (cached) {
           setHeroImage(cached);
           setLoading(false);
@@ -39,10 +40,11 @@ export default function HeroAbout() {
           console.error('[HeroAbout] Supabase fetch error:', error);
           return;
         }
-        if (data?.hero_image_url) {
-          setHeroImage(data.hero_image_url);
+        const safeHeroUrl = sanitizeImageUrl(data?.hero_image_url);
+        if (safeHeroUrl) {
+          setHeroImage(safeHeroUrl);
           try {
-            localStorage.setItem('cankz_hero_image', data.hero_image_url);
+            localStorage.setItem('cankz_hero_image', safeHeroUrl);
           } catch {
             // Storage unavailable
           }

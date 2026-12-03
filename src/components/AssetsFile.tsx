@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, FileText, FolderArchive, Image as ImageIcon, Sparkles } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
+import { sanitizeExternalUrl } from '@/src/lib/url.mjs';
 
 const assetItems = [
   {
@@ -34,8 +35,9 @@ export default function AssetsFile() {
       .limit(1)
       .maybeSingle()
       .then(({ data }) => {
-        if (data?.google_drive_url) {
-          setDriveUrl(data.google_drive_url);
+        const safeDriveUrl = sanitizeExternalUrl(data?.google_drive_url);
+        if (safeDriveUrl) {
+          setDriveUrl(safeDriveUrl);
         }
       });
   }, []);

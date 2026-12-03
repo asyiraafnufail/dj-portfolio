@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Disc3, Download, ExternalLink, Music2, Search, X } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
+import { sanitizeExternalUrl } from '@/src/lib/url.mjs';
 
 interface EditedSong {
   id: string;
@@ -99,7 +100,7 @@ export default function EditedSongs({ isPage = false }: EditedSongsProps) {
               originalArtist: d.original_artist,
               genre: d.genre,
               quality: d.quality,
-              link: d.link,
+              link: sanitizeExternalUrl(d.link) || '#',
               border: d.border || 'border-amber-400/25',
             }))
           );
@@ -342,16 +343,22 @@ export default function EditedSongs({ isPage = false }: EditedSongsProps) {
 
             {/* CTA Download button */}
             <div className="mt-6">
-              <a
-                href={selectedSong.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-950 shadow-md transition hover:bg-amber-300 hover:shadow-amber-400/20"
-              >
-                <Download className="h-4 w-4" />
-                Download Track
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              {sanitizeExternalUrl(selectedSong.link) ? (
+                <a
+                  href={sanitizeExternalUrl(selectedSong.link) || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-950 shadow-md transition hover:bg-amber-300 hover:shadow-amber-400/20"
+                >
+                  <Download className="h-4 w-4" />
+                  Download Track
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <span className="flex w-full items-center justify-center rounded-xl border border-stone-200 bg-stone-100 px-4 py-3 text-xs font-semibold text-stone-500 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-400">
+                  Download link unavailable
+                </span>
+              )}
             </div>
           </div>
         </div>

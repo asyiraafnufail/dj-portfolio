@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Youtube } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
+import { sanitizeExternalUrl, sanitizeYouTubeEmbedUrl } from '@/src/lib/url.mjs';
 
 interface Mixtape {
   id: string;
@@ -43,15 +44,21 @@ export default function YouTubePlayer() {
           .order('sort_order', { ascending: true });
 
         if (data && data.length > 0) {
-          setMixtapeList(
-            data.map((d) => ({
-              id: d.id,
-              title: d.title,
-              embedUrl: d.embed_url,
-              youtubeUrl: d.youtube_url,
-              border: d.border || 'border-amber-400/25',
-            }))
-          );
+          const validMixtapes = data
+            .map((d) => {
+              const safeEmbed = sanitizeYouTubeEmbedUrl(d.embed_url);
+              const safeYoutube = sanitizeExternalUrl(d.youtube_url) || safeEmbed;
+              if (!safeEmbed || !safeYoutube) return null;
+              return {
+                id: d.id,
+                title: d.title,
+                embedUrl: safeEmbed,
+                youtubeUrl: safeYoutube,
+                border: d.border || 'border-amber-400/25',
+              };
+            })
+            .filter((item): item is Mixtape => item !== null);
+          setMixtapeList(validMixtapes.length > 0 ? validMixtapes : mixtapes);
         } else {
           setMixtapeList(mixtapes);
         }

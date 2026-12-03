@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Camera, Maximize2, X } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
+import { sanitizeImageUrl } from '@/src/lib/url.mjs';
 
 export interface StagePhoto {
   id: string;
@@ -82,10 +83,12 @@ export default function StageArchive({ isPage = false, initialPhotos = [] }: Sta
 
         if (data && data.length > 0) {
           setPhotos(
-            data.map((d) => ({
-              id: d.id,
-              imageUrl: d.image_url || d.imageUrl,
-            }))
+            data
+              .map((d) => {
+                const safeUrl = sanitizeImageUrl(d.image_url || d.imageUrl);
+                return safeUrl ? { id: d.id, imageUrl: safeUrl } : null;
+              })
+              .filter((p): p is StagePhoto => p !== null)
           );
         }
       } catch {

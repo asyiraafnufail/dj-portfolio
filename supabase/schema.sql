@@ -137,10 +137,13 @@ create policy "Admin all stage_photos" on stage_photos for all to authenticated 
 -- STORAGE POLICIES (Bucket: stage-photos)
 -- ==========================================
 
--- Ensure bucket exists and is public
-insert into storage.buckets (id, name, public)
-values ('stage-photos', 'stage-photos', true)
-on conflict (id) do update set public = true;
+-- Ensure bucket exists, is public, and restricts file size (5MB) & MIME types
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('stage-photos', 'stage-photos', true, 5242880, array['image/webp', 'image/jpeg', 'image/png'])
+on conflict (id) do update set
+  public = true,
+  file_size_limit = 5242880,
+  allowed_mime_types = array['image/webp', 'image/jpeg', 'image/png'];
 
 -- Public can view photos
 drop policy if exists "Public view stage photos" on storage.objects;
