@@ -73,8 +73,8 @@ export default function HeroAbout() {
           {/* Portrait Frame */}
           <div className="md:col-span-5">
             <div className="mx-auto w-full max-w-[290px] sm:max-w-[340px] md:max-w-none">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)] p-1.5">
-                <div className="relative h-full w-full overflow-hidden rounded-[14px] bg-[var(--surface-muted)]">
+              <div className="rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)] p-1.5">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[10px] bg-[var(--surface-muted)]">
                   {!imageLoaded && (
                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-[var(--surface-muted)] animate-pulse">
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--surface)] text-[var(--accent-tone)]">
@@ -133,8 +133,7 @@ export default function HeroAbout() {
 
           {/* Editorial Bio & CTA */}
           <div className="flex flex-col md:col-span-7 text-center md:text-left">
-            <div className="inline-flex items-center justify-center md:justify-start gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-tone)]">
-
+            <div className="inline-flex items-center justify-center md:justify-start font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[var(--accent-tone)]">
               <span>Electronic Press Kit // Artist Profile</span>
             </div>
 
